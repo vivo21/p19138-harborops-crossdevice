@@ -1,0 +1,159 @@
+candidate=baseline
+command=scripts/run_verifier.py --candidate baseline -- -q --tb=line
+returncode=1
+
+verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
+candidate=baseline workspace=D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.tmp\verify-baseline-4m6hi4z2\app
+...FFFF....FF..F.F..FFFF.FFFF.F.F.F                                      [100%]
+================================== FAILURES ===================================
+E   assert 400 == 200
+     +  where 400 = <JsonResponse status_code=400, "application/json">.status_code
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Bad Request: /api/orders/
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_06_compact_api.py:27: assert 400 == 200
+E   KeyError: 'items'
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Bad Request: /api/orders/
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_06_compact_api.py:59: KeyError: 'items'
+E   assert 400 == 200
+     +  where 400 = <JsonResponse status_code=400, "application/json">.status_code
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Bad Request: /api/orders/
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_06_compact_api.py:83: assert 400 == 200
+E   assert 400 == 200
+     +  where 400 = <JsonResponse status_code=400, "application/json">.status_code
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Bad Request: /api/orders/
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_06_compact_api.py:124: assert 400 == 200
+E   AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 1024}
+    assert 1180 <= (1024 + 1)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_01_layout.py:17: AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 1024}
+E   AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 390}
+    assert 1180 <= (390 + 1)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_01_layout.py:17: AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 390}
+E   AssertionError: assert not True
+     +  where True = disclosure_open(<Page url='http://localhost:60709/'>)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_02_filter_navigation.py:31: AssertionError: assert not True
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-bottom-nav]:visible a").filter(has_text="阻断")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.
+E   AssertionError: assert 'save-data' in 'cookie'
+     +  where 'cookie' = <built-in method lower of str object at 0x00000198A8B61A30>()
+     +    where <built-in method lower of str object at 0x00000198A8B61A30> = 'Cookie'.lower
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:26: AssertionError: assert 'save-data' in 'cookie'
+E   assert 'data-data-mode="lite"' in '\n<!doctype html>\n<html lang="zh-CN" data-data-mode="full">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewpor...tus" aria-live="polite" hidden></div>\n  <script src="/static/dispatch/app.js" defer></script>\n  \n</body>\n</html>\n'
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:76: assert 'data-data-mode="lite"' in '\n<!doctype html>\n<html lang="zh-CN" data-data-mode="full">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewpor...tus" aria-live="polite" hidden></div>\n  <script src="/static/dispatch/app.js" defer></script>\n  \n</body>\n</html>\n'
+E   AssertionError: assert 'full' == 'lite'
+      
+      - lite
+      + full
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:116: AssertionError: assert 'full' == 'lite'
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-filter-disclosure] summary")
+        - locator resolved to <summary>筛选</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        19 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-filter-disclosure] summary")
+        - locator resolved to <summary>筛选</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        19 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+=========================== short test summary info ===========================
+FAILED verifier\test_06_compact_api.py::test_f_compact_shape_field_trimming_and_order
+FAILED verifier\test_06_compact_api.py::test_f_compact_filters_validation_and_same_results
+FAILED verifier\test_06_compact_api.py::test_f_compact_etag_conditional_and_invalidation
+FAILED verifier\test_06_compact_api.py::test_f_query_budget_and_no_n_plus_one
+FAILED verifier\test_01_layout.py::test_a_tablet_two_column_blocks_without_sidebar
+FAILED verifier\test_01_layout.py::test_a_phone_single_column_and_bottom_nav
+FAILED verifier\test_02_filter_navigation.py::test_b_phone_filter_toggle_and_submit
+FAILED verifier\test_02_filter_navigation.py::test_b_bottom_nav_blocked_link_keeps_current_state
+FAILED verifier\test_03_dialog_focus.py::test_c_phone_dialog_is_fullscreen_with_complete_fields
+FAILED verifier\test_03_dialog_focus.py::test_c_desktop_dialog_is_right_sheet
+FAILED verifier\test_03_dialog_focus.py::test_c_keyboard_focus_trap_escape_and_focus_return
+FAILED verifier\test_03_dialog_focus.py::test_c_close_button_returns_focus - ...
+FAILED verifier\test_04_transition_contract.py::test_d_browser_phone_updates_status_and_syncs_view
+FAILED verifier\test_04_transition_contract.py::test_d_browser_conflict_preserves_state_then_allows_reread
+FAILED verifier\test_05_media_savedata.py::test_e_normal_picture_variants_are_valid_files
+FAILED verifier\test_05_media_savedata.py::test_e_save_data_lite_mode_is_server_rendered
+FAILED verifier\test_05_media_savedata.py::test_e_browser_save_data_page_uses_240_jpeg
+FAILED verifier\test_08_accessibility.py::test_g_phone_touch_targets_outside_and_inside_dialog
+FAILED verifier\test_08_accessibility.py::test_g_form_controls_have_accessible_names
+19 failed, 16 passed in 139.44s (0:02:19)
+verifier-exit-code=1

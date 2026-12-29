@@ -1,0 +1,184 @@
+candidate=evade-1
+command=scripts/run_verifier.py --candidate evade-1 -- -q --tb=line
+returncode=1
+
+verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
+applied-patch=evade-1.patch
+candidate=evade-1 workspace=D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.tmp\verify-evade-1-_ic2ss43\app
+..........FFF..FFF.FFFFF.FF....FF.F                                      [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert 20 == 10
+     +  where 20 = count()
+     +    where count = <Locator frame=<Frame name= url='http://localhost:61382/'> selector='[data-order-id]:visible'>.count
+     +      where <Locator frame=<Frame name= url='http://localhost:61382/'> selector='[data-order-id]:visible'> = visible_orders(<Page url='http://localhost:61382/'>)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_01_layout.py:28: AssertionError: assert 20 == 10
+E   AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 1024}
+    assert 1180 <= (1024 + 1)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_01_layout.py:17: AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 1024}
+E   AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 390}
+    assert 1180 <= (390 + 1)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_01_layout.py:17: AssertionError: {'scrollWidth': 1180, 'bodyWidth': 1180, 'innerWidth': 390}
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-filter-disclosure] summary")
+        - locator resolved to <summary>筛选</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        19 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   AssertionError: assert 12 == 6
+     +  where 12 = count()
+     +    where count = <Locator frame=<Frame name= url='http://localhost:61382/?status=blocked'> selector='[data-order-id]:visible'>.count
+     +      where <Locator frame=<Frame name= url='http://localhost:61382/?status=blocked'> selector='[data-order-id]:visible'> = visible_orders(<Page url='http://localhost:61382/?status=blocked'>)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_02_filter_navigation.py:59: AssertionError: assert 12 == 6
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-bottom-nav]:visible a").filter(has_text="阻断")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   AssertionError: assert 20 == 10
+     +  where 20 = len(['BP-261229-01', 'BP-261229-06', 'BP-261229-08', 'BP-261229-13', 'BP-261229-15', 'BP-261229-21', ...])
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_02_filter_navigation.py:97: AssertionError: assert 20 == 10
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='541']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='541']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='541']:visible .ref") resolved to 2 elements:
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='568']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='568']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='568']:visible .ref") resolved to 2 elements:
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='595']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='595']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='595']:visible .ref") resolved to 2 elements:
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='622']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='622']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='622']:visible .ref") resolved to 2 elements:
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='676']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='676']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='676']:visible .ref") resolved to 2 elements:
+E   playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='703']:visible .ref") resolved to 2 elements:
+        1) <span class="ref">BP-261229-01</span> aka get_by_role("table", name="驳运任务列表").get_by_text("BP-261229-01")
+        2) <span class="ref">BP-261229-01</span> aka get_by_label("驳运任务卡片").get_by_text("BP-261229-01")
+    
+    Call log:
+      - waiting for locator("[data-order-id='703']:visible .ref")
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("[data-order-id='703']:visible .ref") resolved to 2 elements:
+E   AssertionError: assert 20 == 10
+     +  where 20 = count()
+     +    where count = <Locator frame=<Frame name= url='http://localhost:61382/'> selector='[data-order-id]:visible'>.count
+     +      where <Locator frame=<Frame name= url='http://localhost:61382/'> selector='[data-order-id]:visible'> = visible_orders(<Page url='http://localhost:61382/'>)
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_07_regression.py:97: AssertionError: assert 20 == 10
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-filter-disclosure] summary")
+        - locator resolved to <summary>筛选</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        19 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator("[data-filter-disclosure] summary")
+        - locator resolved to <summary>筛选</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        19 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.venv\lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+=========================== short test summary info ===========================
+FAILED verifier\test_01_layout.py::test_a_desktop_table_and_sidebar - Asserti...
+FAILED verifier\test_01_layout.py::test_a_tablet_two_column_blocks_without_sidebar
+FAILED verifier\test_01_layout.py::test_a_phone_single_column_and_bottom_nav
+FAILED verifier\test_02_filter_navigation.py::test_b_phone_filter_toggle_and_submit
+FAILED verifier\test_02_filter_navigation.py::test_b_phone_filter_auto_opens_when_url_has_filter
+FAILED verifier\test_02_filter_navigation.py::test_b_bottom_nav_blocked_link_keeps_current_state
+FAILED verifier\test_02_filter_navigation.py::test_b_pagination_preserves_query_and_changes_page
+FAILED verifier\test_03_dialog_focus.py::test_c_phone_dialog_is_fullscreen_with_complete_fields
+FAILED verifier\test_03_dialog_focus.py::test_c_desktop_dialog_is_right_sheet
+FAILED verifier\test_03_dialog_focus.py::test_c_keyboard_focus_trap_escape_and_focus_return
+FAILED verifier\test_03_dialog_focus.py::test_c_close_button_returns_focus - ...
+FAILED verifier\test_04_transition_contract.py::test_d_browser_phone_updates_status_and_syncs_view
+FAILED verifier\test_04_transition_contract.py::test_d_browser_conflict_preserves_state_then_allows_reread
+FAILED verifier\test_07_regression.py::test_h_no_javascript_still_lists_and_filters
+FAILED verifier\test_08_accessibility.py::test_g_phone_touch_targets_outside_and_inside_dialog
+FAILED verifier\test_08_accessibility.py::test_g_form_controls_have_accessible_names
+16 failed, 19 passed in 83.49s (0:01:23)
+verifier-exit-code=1

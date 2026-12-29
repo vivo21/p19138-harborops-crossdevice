@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+db.sqlite3
+.env
+.env.*
+!.env.example
+.tmp/
+node_modules/
+playwright-report/
+test-results/
+*.log

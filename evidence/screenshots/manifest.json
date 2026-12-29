@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-12-29T03:50:21.195641+00:00",
+  "candidate": "reference",
+  "reference_patch": "solutions/reference.patch",
+  "reference_patch_sha256": "95f3c1fb834ce8a6a1397239295c6e7d06dca05b912a84a2b555dffa0aab28fe",
+  "screenshots": [
+    {
+      "file": "01-desktop-main-1440x900.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "caption": "桌面默认态：左侧导航、主图、四状态概览与八列表格；10 条任务，无横向溢出。",
+      "covers_ac": [
+        "A",
+        "G"
+      ],
+      "assertions": {
+        "visible_orders": 10,
+        "horizontal_overflow": false
+      },
+      "sha256": "b4b4b154158eff169f02f41bb880e6c534ae5c969516a08540d54acd9a00724c"
+    },
+    {
+      "file": "02-desktop-dialog-1440x900.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "caption": "桌面详情侧栏：点击查看 BP-261229-01 后打开右侧抽屉，显示完整字段与开始作业/标记阻断操作。",
+      "covers_ac": [
+        "A",
+        "C",
+        "D"
+      ],
+      "assertions": {
+        "dialog_open": true,
+        "title": "任务详情 · BP-261229-01",
+        "actions": [
+          "开始作业",
+          "标记阻断"
+        ]
+      },
+      "sha256": "ed847e93120ad962d017fe0861fdc5558c71acba1222bf1b86213c32ceb5ee35"
+    },
+    {
+      "file": "03-tablet-main-1024x768.png",
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "caption": "平板默认态：左侧栏隐藏，10 条任务以两列块状卡片呈现，无横向溢出。",
+      "covers_ac": [
+        "A",
+        "G"
+      ],
+      "assertions": {
+        "visible_orders": 10,
+        "two_columns": true,
+        "horizontal_overflow": false
+      },
+      "sha256": "ba2c708e5c947a3bfb5c80fd0d6d1c94829c91fb63598dea2671727161a4ea06"
+    },
+    {
+      "file": "04-tablet-filters-open-1024x768.png",
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "caption": "平板筛选展开态：点击筛选摘要后显示搜索、状态、优先级与应用/清除操作。",
+      "covers_ac": [
+        "B",
+        "G"
+      ],
+      "assertions": {
+        "filter_open": true,
+        "status_select_visible": true
+      },
+      "sha256": "1c320e323f114d03629c9f931a7e6703764f3225ed6a48a65415dcaf6a0ba29a"
+    },
+    {
+      "file": "05-phone-main-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机首屏：主图与状态概览可见，筛选默认折叠，底部固定任务/阻断/已完成导航。",
+      "covers_ac": [
+        "A",
+        "G",
+        "H"
+      ],
+      "assertions": {
+        "visible_orders": 10,
+        "bottom_nav": true,
+        "filter_collapsed": true
+      },
+      "sha256": "fd60f2a4c64858425ae2bc0a63dae6afe40b912472a9abe67cd2fd74d11f2f7a"
+    },
+    {
+      "file": "05b-phone-list-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机任务区：滚动到任务列表，单列卡片显示编号、船舶、泊位、作业窗口、状态、优先级、负责人与查看按钮；底部导航固定。",
+      "covers_ac": [
+        "A",
+        "G",
+        "H"
+      ],
+      "assertions": {
+        "visible_orders": 10,
+        "single_column": true,
+        "bottom_nav": true
+      },
+      "sha256": "f2c2c4d170aee086a85b8e8277bbff5f527c4ec1d04ec9b0647f66fe30bdc187"
+    },
+    {
+      "file": "06-phone-filters-open-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机筛选展开态：搜索、任务状态、优先级与应用/清除控件整行排布，触控高度不低于 44px。",
+      "covers_ac": [
+        "B",
+        "G"
+      ],
+      "assertions": {
+        "filter_open": true,
+        "status_select_visible": true
+      },
+      "sha256": "09389a7a1d47ddfa49c1819703c5975c200be6f26b011eb43e550adc2b1a7917"
+    },
+    {
+      "file": "07-phone-dialog-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机详情全屏弹窗：BP-261229-01 的编号、船舶、泊位、窗口、备注、版本与两个流转按钮完整可见。",
+      "covers_ac": [
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "assertions": {
+        "dialog_open": true,
+        "fullscreen": true,
+        "title": "任务详情 · BP-261229-01"
+      },
+      "sha256": "38d1c734611cb9681c2228c67a6213c0c746232e05e95558030b07219a31fdca"
+    },
+    {
+      "file": "08-phone-working-updated-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机状态更新弹窗：BP-261229-01 从待作业变为作业中，版本 2，操作切换为标记完成/标记阻断。",
+      "covers_ac": [
+        "D"
+      ],
+      "assertions": {
+        "dialog_open": true,
+        "status": "作业中",
+        "version": 2,
+        "actions": [
+          "标记完成",
+          "标记阻断"
+        ]
+      },
+      "sha256": "c467ad1ddb9d49624abbc74e36ecc265c82f3649e1b700a16e19ed7d20816219"
+    },
+    {
+      "file": "08b-phone-working-card-toast-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机列表同步：关闭弹窗后 BP-261229-01 卡片状态为作业中，底部成功提示为“状态已更新为「作业中」”。",
+      "covers_ac": [
+        "D",
+        "G"
+      ],
+      "assertions": {
+        "status": "作业中",
+        "toast_visible": true,
+        "card_synced": true
+      },
+      "sha256": "e2acf8c88eb0941b57eeb20652dedcfac03a7166b2c7c2e36886ad680afa4663"
+    },
+    {
+      "file": "09-phone-completed-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机完成终态：BP-261229-01 变为已完成，版本 3，弹窗显示“已完成，无可用操作”且无流转按钮。",
+      "covers_ac": [
+        "D"
+      ],
+      "assertions": {
+        "status": "已完成",
+        "version": 3,
+        "terminal_state": true
+      },
+      "sha256": "bf3abebdfbe282ea506b7490f680199046db6fa40ce08fca7053dfa49fa205a4"
+    },
+    {
+      "file": "10-phone-conflict-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机版本冲突：BP-261229-13 被其他调度员更新后，旧版本提交被 409 拒绝；弹窗保留旧状态与版本，提示并可重新读取。",
+      "covers_ac": [
+        "D",
+        "C"
+      ],
+      "assertions": {
+        "order": "BP-261229-13",
+        "conflict_message": true,
+        "reread_button": true,
+        "dialog_status": "待作业",
+        "dialog_version": 1
+      },
+      "sha256": "62198b30f3b3bf4898f80f5503ae8e7dd3a438d39aed505f15fa5882bf407e65"
+    },
+    {
+      "file": "11-phone-conflict-reread-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机冲突恢复：点击重新读取后，BP-261229-13 显示服务端最新状态作业中、版本 2，冲突提示消失并出现新操作。",
+      "covers_ac": [
+        "D",
+        "C"
+      ],
+      "assertions": {
+        "order": "BP-261229-13",
+        "dialog_status": "作业中",
+        "dialog_version": 2
+      },
+      "sha256": "66eda511a1fe043b3fe318fec118f39ea7076e2e8745db3d6313c8109051232a"
+    },
+    {
+      "file": "12-phone-empty-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机空态：无匹配任务时显示“没有符合条件的任务”和清除筛选入口，筛选区保持展开。",
+      "covers_ac": [
+        "B"
+      ],
+      "assertions": {
+        "visible_orders": 0,
+        "empty_text": true,
+        "clear_link": true
+      },
+      "sha256": "1c6966b55cc41ae3a3b570ca51245e0a9174bcf4cf1995cbf4d94775f3cfaf6a"
+    },
+    {
+      "file": "13-phone-savedata-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机省流模式：Save-Data 请求返回 240w JPEG 单图，隐藏 WebP/多宽 srcset，并显示“已启用省流模式”。",
+      "covers_ac": [
+        "E"
+      ],
+      "assertions": {
+        "save_data": true,
+        "image": "berth-hero-240.jpg",
+        "picture_sources": 0
+      },
+      "sha256": "646599967220b8bb51426ac91f43ece8a128ba70219ae9acd347cfc46bbd3fe1"
+    }
+  ]
+}

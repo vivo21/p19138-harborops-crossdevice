@@ -1,0 +1,37 @@
+candidate=evade-2
+command=scripts/run_verifier.py --candidate evade-2 -- -q --tb=line
+returncode=1
+
+verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
+applied-patch=evade-2.patch
+candidate=evade-2 workspace=D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.tmp\verify-evade-2-rhhvyzg_\app
+...........................FFFF....                                      [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert 'save-data' in 'cookie'
+     +  where 'cookie' = <built-in method lower of str object at 0x00000201EEF91A30>()
+     +    where <built-in method lower of str object at 0x00000201EEF91A30> = 'Cookie'.lower
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:26: AssertionError: assert 'save-data' in 'cookie'
+E   assert 'data-data-mode="lite"' in '\n<!doctype html>\n<html lang="zh-CN" data-data-mode="full">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewpor...tus" aria-live="polite" hidden></div>\n  <script src="/static/dispatch/app.js" defer></script>\n  \n</body>\n</html>\n'
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:76: assert 'data-data-mode="lite"' in '\n<!doctype html>\n<html lang="zh-CN" data-data-mode="full">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewpor...tus" aria-live="polite" hidden></div>\n  <script src="/static/dispatch/app.js" defer></script>\n  \n</body>\n</html>\n'
+E   AssertionError: assert '.webp' in 'http://localhost:65313/static/dispatch/img/berth-hero-480.jpg'
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:102: AssertionError: assert '.webp' in 'http://localhost:65313/static/dispatch/img/berth-hero-480.jpg'
+E   AssertionError: assert 'full' == 'lite'
+      
+      - lite
+      + full
+---------------------------- Captured stdout setup ----------------------------
+seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
+D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_05_media_savedata.py:116: AssertionError: assert 'full' == 'lite'
+=========================== short test summary info ===========================
+FAILED verifier\test_05_media_savedata.py::test_e_normal_picture_variants_are_valid_files
+FAILED verifier\test_05_media_savedata.py::test_e_save_data_lite_mode_is_server_rendered
+FAILED verifier\test_05_media_savedata.py::test_e_browser_uses_webp_variant_in_normal_mode
+FAILED verifier\test_05_media_savedata.py::test_e_browser_save_data_page_uses_240_jpeg
+4 failed, 31 passed in 36.03s
+verifier-exit-code=1

@@ -1,0 +1,1198 @@
+diff --git a/dispatch/static/dispatch/app.css b/dispatch/static/dispatch/app.css
+index e6f7bb5..0bf0dd2 100644
+--- a/dispatch/static/dispatch/app.css
++++ b/dispatch/static/dispatch/app.css
+@@ -708,3 +708,573 @@ summary:focus-visible {
+   font-family: "Consolas", monospace;
+   font-size: 12px;
+ }
++
++/* Cross-device layer */
++
++body {
++  min-width: 0;
++}
++
++.lite-notice {
++  display: inline-flex;
++  align-items: center;
++  min-height: 30px;
++  margin: 0 0 8px;
++  padding: 4px 10px;
++  color: #7a4b08;
++  background: var(--amber-soft);
++  border: 1px solid #e5c989;
++  border-radius: 999px;
++  font-size: 12px;
++  font-weight: 700;
++}
++
++.mobile-cards {
++  display: none;
++}
++
++.order-card {
++  display: flex;
++  flex-direction: column;
++  gap: 12px;
++  min-width: 0;
++  padding: 16px;
++  background: #fff;
++  border: 1px solid #e3dccd;
++  border-radius: 14px;
++  box-shadow: 0 8px 22px rgba(31, 48, 43, 0.05);
++}
++
++.order-card-head {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: 12px;
++}
++
++.order-card-head h3 {
++  margin: 5px 0 0;
++  font-size: 17px;
++  line-height: 1.35;
++  overflow-wrap: anywhere;
++}
++
++.card-meta {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 10px 14px;
++  margin: 0;
++}
++
++.card-meta div {
++  min-width: 0;
++}
++
++.card-meta .card-cargo {
++  grid-column: 1 / -1;
++}
++
++.card-meta dt {
++  margin-bottom: 2px;
++  color: var(--muted);
++  font-size: 11px;
++}
++
++.card-meta dd {
++  margin: 0;
++  overflow-wrap: anywhere;
++}
++
++.order-card-foot {
++  display: flex;
++  justify-content: flex-end;
++  margin-top: auto;
++}
++
++.order-dialog[open] {
++  display: flex;
++  flex-direction: column;
++}
++
++.order-dialog .dialog-head {
++  flex: none;
++}
++
++.order-dialog .dialog-body {
++  flex: 1;
++  min-height: 0;
++  max-height: none;
++  overflow-y: auto;
++}
++
++.order-dialog .dialog-actions {
++  flex: none;
++}
++
++.dialog-error {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 10px;
++}
++
++.dialog-error .button-secondary {
++  flex: none;
++  min-height: 44px;
++  background: #fff;
++}
++
++.dialog-actions .no-actions {
++  margin: 0;
++  color: var(--muted);
++  font-size: 13px;
++}
++
++.dialog-head h2:focus {
++  background: #f6f1e6;
++  border-radius: 6px;
++}
++
++@media (min-width: 1200px) {
++  .filter-disclosure > summary {
++    display: none;
++  }
++
++  .table-wrap {
++    display: block;
++  }
++}
++
++@media (max-width: 1199px) {
++  .shell {
++    display: block;
++  }
++
++  .sidebar {
++    display: none;
++  }
++
++  .main {
++    width: 100%;
++    padding: 26px 24px 44px;
++  }
++
++  .hero {
++    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
++    gap: 20px;
++    padding: 20px;
++  }
++
++  .hero-copy h2 {
++    font-size: 25px;
++  }
++
++  .filter-disclosure > summary {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    min-height: 44px;
++    padding: 8px 13px;
++    color: var(--teal);
++    background: #f6f1e6;
++    border: 1px solid #e2dac9;
++    border-radius: 11px;
++    cursor: pointer;
++    font-weight: 700;
++  }
++
++  .filter-disclosure > summary::after {
++    content: "展开";
++    color: var(--muted);
++    font-size: 12px;
++    font-weight: 500;
++  }
++
++  .filter-disclosure[open] > summary {
++    margin-bottom: 9px;
++  }
++
++  .filter-disclosure[open] > summary::after {
++    content: "收起";
++  }
++
++  .filter-form {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .filter-actions {
++    grid-column: 1 / -1;
++  }
++
++  .filter-actions .button-primary,
++  .filter-actions .button-secondary {
++    min-height: 44px;
++  }
++
++  .table-wrap {
++    display: none;
++  }
++
++  .mobile-cards {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: 14px;
++  }
++
++  .orders-table th,
++  .orders-table td {
++    padding: 11px 10px;
++  }
++}
++
++@media (max-width: 767px) {
++  .main {
++    padding: 18px 14px calc(104px + env(safe-area-inset-bottom));
++  }
++
++  .topbar {
++    align-items: flex-start;
++    gap: 12px;
++    margin-bottom: 17px;
++  }
++
++  h1 {
++    font-size: 29px;
++    line-height: 1.1;
++  }
++
++  .lede {
++    margin-top: 6px;
++    font-size: 13px;
++  }
++
++  .topbar .button-quiet {
++    flex: none;
++    min-width: 44px;
++    min-height: 44px;
++    padding: 6px 13px;
++  }
++
++  .hero {
++    grid-template-columns: 1fr;
++    gap: 15px;
++    padding: 16px;
++    border-radius: 17px;
++  }
++
++  .hero-copy h2 {
++    margin-bottom: 7px;
++    font-size: 22px;
++  }
++
++  .hero-copy p:last-child {
++    font-size: 13px;
++  }
++
++  .hero-picture img {
++    aspect-ratio: 16 / 9;
++  }
++
++  .stats {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: 9px;
++    margin: 13px 0;
++  }
++
++  .stat-card {
++    min-height: 56px;
++    padding: 9px 13px;
++  }
++
++  .stat-card strong {
++    font-size: 22px;
++  }
++
++  .board {
++    padding: 17px 15px 16px;
++    border-radius: 17px;
++  }
++
++  .board-head {
++    display: block;
++    margin-bottom: 11px;
++  }
++
++  .board-head p {
++    margin-top: 4px;
++    font-size: 12px;
++  }
++
++  .filter-form {
++    grid-template-columns: 1fr;
++    padding: 12px;
++  }
++
++  .field input,
++  .field select {
++    min-height: 44px;
++  }
++
++  .filter-actions {
++    display: grid;
++    grid-template-columns: 1fr 1fr;
++  }
++
++  .filter-actions .button-primary,
++  .filter-actions .button-secondary {
++    width: 100%;
++  }
++
++  .mobile-cards {
++    grid-template-columns: 1fr;
++    gap: 12px;
++  }
++
++  .order-card {
++    padding: 14px;
++  }
++
++  .order-card .button-view {
++    min-width: 64px;
++    min-height: 44px;
++    padding: 8px 16px;
++  }
++
++  .pagination {
++    justify-content: space-between;
++    gap: 8px;
++    margin-top: 14px;
++  }
++
++  .pager {
++    min-width: 68px;
++    min-height: 44px;
++    padding: 8px 13px;
++  }
++
++  .page-status {
++    font-size: 12px;
++    text-align: center;
++  }
++
++  .page-foot {
++    margin-top: 12px;
++    font-size: 11px;
++    text-align: left;
++  }
++
++  .bottom-nav {
++    position: fixed;
++    right: 0;
++    bottom: 0;
++    left: 0;
++    z-index: 70;
++    display: flex;
++    align-items: stretch;
++    height: calc(64px + env(safe-area-inset-bottom));
++    padding: 0 8px env(safe-area-inset-bottom);
++    background: rgba(255, 253, 247, 0.97);
++    border-top: 1px solid var(--line);
++    box-shadow: 0 -10px 28px rgba(24, 48, 43, 0.1);
++    backdrop-filter: blur(12px);
++  }
++
++  .bottom-link {
++    display: flex;
++    flex: 1;
++    align-items: center;
++    justify-content: center;
++    min-width: 44px;
++    min-height: 64px;
++    color: #66746e;
++    border-radius: 10px;
++    font-size: 13px;
++    font-weight: 600;
++  }
++
++  .bottom-link.is-active,
++  .bottom-link[aria-current="page"] {
++    color: var(--teal);
++    background: var(--teal-soft);
++    box-shadow: inset 0 -3px var(--orange);
++  }
++
++  .order-dialog {
++    inset: 0;
++    width: 100vw;
++    max-width: 100vw;
++    height: 100dvh;
++    max-height: 100dvh;
++    margin: 0;
++    border-radius: 0;
++    box-shadow: none;
++  }
++
++  .dialog-head {
++    min-height: 64px;
++    padding: 13px 16px;
++  }
++
++  .dialog-head h2 {
++    font-size: 19px;
++  }
++
++  .dialog-head .button-quiet {
++    min-width: 64px;
++    min-height: 44px;
++  }
++
++  .dialog-body {
++    padding: 15px 16px;
++  }
++
++  .dialog-actions {
++    padding: 13px 16px calc(13px + env(safe-area-inset-bottom));
++  }
++
++  .dialog-actions .button-primary,
++  .dialog-actions .button-secondary {
++    flex: 1;
++    min-height: 46px;
++  }
++
++  .dialog-error {
++    align-items: flex-start;
++    flex-wrap: wrap;
++  }
++
++  .toast {
++    right: 14px;
++    bottom: calc(76px + env(safe-area-inset-bottom));
++    left: 14px;
++    max-width: none;
++  }
++}
++
++/* Alternative implementation: transform the semantic table itself into cards. */
++
++@media (max-width: 1199px) {
++  .table-wrap {
++    display: block;
++    overflow: visible;
++    border: 0;
++    border-radius: 0;
++  }
++
++  .orders-table {
++    display: block;
++    width: 100%;
++  }
++
++  .orders-table thead {
++    display: none;
++  }
++
++  .orders-table tbody {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: 14px;
++  }
++
++  .orders-table tbody tr {
++    display: flex;
++    flex-direction: column;
++    gap: 9px;
++    min-width: 0;
++    padding: 16px;
++    background: #fff;
++    border: 1px solid #e3dccd;
++    border-radius: 14px;
++    box-shadow: 0 8px 22px rgba(31, 48, 43, 0.05);
++  }
++
++  .orders-table tbody tr:hover {
++    background: #fff;
++  }
++
++  .orders-table tbody td {
++    display: grid;
++    grid-template-columns: 86px minmax(0, 1fr);
++    gap: 8px;
++    align-items: start;
++    min-width: 0;
++    padding: 0;
++    border: 0;
++    font-size: 13px;
++  }
++
++  .orders-table tbody td::before {
++    grid-column: 1;
++    grid-row: 1;
++    content: attr(data-label);
++    padding-top: 1px;
++    color: var(--muted);
++    font-size: 11px;
++    font-weight: 500;
++  }
++
++  .orders-table tbody td > * {
++    grid-column: 2;
++    min-width: 0;
++  }
++
++  .orders-table tbody td > .badge,
++  .orders-table tbody td > .berth {
++    justify-self: start;
++  }
++
++  .orders-table tbody td[data-label="任务"] {
++    grid-template-columns: 1fr;
++  }
++
++  .orders-table tbody td[data-label="任务"]::before {
++    display: none;
++  }
++
++  .orders-table tbody td[data-label="任务"] > * {
++    grid-column: 1;
++  }
++
++  .orders-table tbody td[data-label="操作"] {
++    grid-template-columns: 1fr;
++    justify-items: end;
++  }
++
++  .orders-table tbody td[data-label="操作"]::before {
++    display: none;
++  }
++
++  .orders-table tbody td[data-label="操作"] > * {
++    grid-column: 1;
++    justify-self: end;
++  }
++
++  .orders-table tbody td .vessel {
++    max-width: none;
++    overflow: visible;
++    text-overflow: clip;
++    white-space: normal;
++  }
++}
++
++@media (max-width: 767px) {
++  .orders-table tbody {
++    grid-template-columns: 1fr;
++    gap: 12px;
++  }
++
++  .orders-table tbody tr {
++    padding: 14px;
++  }
++
++  .table-wrap .button-view {
++    min-width: 64px;
++    min-height: 44px;
++    padding: 8px 16px;
++  }
++
++  .button-primary,
++  .button-secondary {
++    min-height: 44px;
++  }
++}
+diff --git a/dispatch/static/dispatch/app.js b/dispatch/static/dispatch/app.js
+index 75a1053..eca253c 100644
+--- a/dispatch/static/dispatch/app.js
++++ b/dispatch/static/dispatch/app.js
+@@ -1,34 +1,116 @@
+ (function () {
+   "use strict";
+ 
+-  var dialog = document.querySelector("[data-order-dialog]");
+-  var title = document.querySelector("[data-dialog-title]");
+-  var loading = document.querySelector("[data-dialog-loading]");
+-  var fields = document.querySelector("[data-dialog-fields]");
+-  var errorBox = document.querySelector("[data-dialog-error]");
+-  var refreshButton = document.querySelector("[data-refresh]");
++  const dialog = document.querySelector("[data-order-dialog]");
++  const title = document.querySelector("[data-dialog-title]");
++  const loading = document.querySelector("[data-dialog-loading]");
++  const fields = document.querySelector("[data-dialog-fields]");
++  const errorBox = document.querySelector("[data-dialog-error]");
++  const errorText = document.querySelector("[data-dialog-error-text]");
++  const retryButton = document.querySelector("[data-dialog-retry]");
++  const actions = document.querySelector("[data-dialog-actions]");
++  const toast = document.querySelector("[data-toast]");
++  const csrfToken = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+ 
+-  function readText(root, selector) {
+-    var node = root.querySelector(selector);
+-    return node ? node.textContent.trim() : "";
++  let currentOrder = null;
++  let lastTrigger = null;
++  let toastTimer = null;
++  let requestNumber = 0;
++  const orderIndex = new Map();
++
++  try {
++    const indexNode = document.getElementById("orders-index");
++    const seeds = JSON.parse((indexNode && indexNode.textContent) || "[]");
++    seeds.forEach(function (order) {
++      orderIndex.set(String(order.id), order);
++    });
++  } catch (error) {
++    // The network detail endpoint remains available as the fallback path.
+   }
+ 
+-  function formatWindow(order) {
+-    var start = new Date(order.window_start);
+-    var end = new Date(order.window_end);
+-    var options = { hour: "2-digit", minute: "2-digit", hour12: false };
+-    return start.toLocaleTimeString("zh-CN", options) + "–" + end.toLocaleTimeString("zh-CN", options);
++  const transitionLabels = {
++    scheduled: [["working", "开始作业"], ["blocked", "标记阻断"]],
++    working: [["completed", "标记完成"], ["blocked", "标记阻断"]],
++    blocked: [["scheduled", "恢复待作业"]],
++    completed: [],
++  };
++
++  function showToast(message) {
++    if (!toast) {
++      return;
++    }
++    toast.textContent = message;
++    toast.classList.remove("is-error");
++    toast.hidden = false;
++    window.clearTimeout(toastTimer);
++    toastTimer = window.setTimeout(function () {
++      toast.hidden = true;
++    }, 4500);
++  }
++
++  function hideError() {
++    if (errorBox) {
++      errorBox.hidden = true;
++    }
++  }
++
++  function showError(message, canRetry) {
++    if (!errorBox) {
++      return;
++    }
++    if (errorText) {
++      errorText.textContent = message;
++    }
++    if (retryButton) {
++      retryButton.hidden = !canRetry;
++    }
++    errorBox.hidden = false;
+   }
+ 
+   function setField(name, value) {
+-    var node = document.querySelector('[data-field="' + name + '"]');
++    const node = document.querySelector('[data-field="' + name + '"]');
+     if (node) {
+       node.textContent = value || "未填写";
+     }
+   }
+ 
+-  function populate(order) {
+-    title.textContent = "任务详情";
++  function formatWindow(order) {
++    const options = { hour: "2-digit", minute: "2-digit", hour12: false };
++    const start = new Date(order.window_start).toLocaleTimeString("zh-CN", options);
++    const end = new Date(order.window_end).toLocaleTimeString("zh-CN", options);
++    return start + "–" + end;
++  }
++
++  function renderActions(order) {
++    if (!actions) {
++      return;
++    }
++    actions.replaceChildren();
++    actions.hidden = false;
++    const choices = transitionLabels[order.status] || [];
++    if (choices.length === 0) {
++      const note = document.createElement("p");
++      note.className = "no-actions";
++      note.textContent = "已完成，无可用操作";
++      actions.appendChild(note);
++      return;
++    }
++    choices.forEach(function (choice, index) {
++      const button = document.createElement("button");
++      button.type = "button";
++      button.className =
++        choice[0] === "blocked" || index > 0 ? "button-secondary" : "button-primary";
++      button.dataset.transitionTo = choice[0];
++      button.textContent = choice[1];
++      actions.appendChild(button);
++    });
++  }
++
++  function populateOrder(order, focusTitle) {
++    currentOrder = order;
++    if (title) {
++      title.textContent = "任务详情 · " + order.reference;
++    }
+     setField("reference", order.reference);
+     setField("vessel_name", order.vessel_name);
+     setField("berth", order.berth_code + " · " + order.berth_name);
+@@ -36,55 +118,265 @@
+     setField("status", order.status_label);
+     setField("priority", order.priority_label);
+     setField("operator", order.operator_name || "未分配");
+-    setField("cargo", order.cargo_kind_label + " · " + order.tonnes + " 吨 · " + order.cargo_description);
++    setField(
++      "cargo",
++      order.cargo_kind_label + " · " + order.tonnes + " 吨 · " + order.cargo_description
++    );
+     setField("notes", order.notes);
+     setField("version", String(order.version));
+-    loading.hidden = true;
+-    errorBox.hidden = true;
+-    fields.hidden = false;
++    if (loading) {
++      loading.hidden = true;
++    }
++    hideError();
++    if (fields) {
++      fields.hidden = false;
++    }
++    renderActions(order);
++    if (focusTitle && title) {
++      title.focus();
++    }
++  }
++
++  function syncOrderNodes(order) {
++    document
++      .querySelectorAll('[data-order-id="' + order.id + '"]')
++      .forEach(function (node) {
++        node.dataset.version = String(order.version);
++        const label = node.querySelector("[data-status-label]");
++        if (label) {
++          label.textContent = order.status_label;
++          label.className = "badge status-" + order.status;
++        }
++      });
+   }
+ 
+-  function openOrder(orderId) {
++  async function loadOrder(orderId, options) {
++    const focusTitle = !options || options.focusTitle !== false;
++    const forceNetwork = Boolean(options && options.forceNetwork);
++    const requestId = ++requestNumber;
++    hideError();
++    if (loading) {
++      loading.hidden = false;
++    }
++    if (fields) {
++      fields.hidden = true;
++    }
++    if (actions) {
++      actions.hidden = true;
++    }
++    if (!forceNetwork && orderIndex.has(String(orderId))) {
++      if (requestId === requestNumber && dialog && dialog.open) {
++        populateOrder(orderIndex.get(String(orderId)), focusTitle);
++      }
++      return;
++    }
++    try {
++      const response = await fetch("/api/orders/" + orderId + "/", {
++        headers: { Accept: "application/json" },
++      });
++      if (!response.ok) {
++        throw new Error("load_failed");
++      }
++      const order = await response.json();
++      if (requestId !== requestNumber || !dialog || !dialog.open) {
++        return;
++      }
++      orderIndex.set(String(order.id), order);
++      populateOrder(order, focusTitle);
++    } catch (error) {
++      if (requestId !== requestNumber) {
++        return;
++      }
++      if (loading) {
++        loading.hidden = true;
++      }
++      showError("读取任务失败，请稍后重试。", true);
++    }
++  }
++
++  function openOrder(trigger) {
+     if (!dialog || typeof dialog.showModal !== "function") {
+       return;
+     }
+-    loading.hidden = false;
+-    fields.hidden = true;
+-    errorBox.hidden = true;
+-    title.textContent = "任务详情";
++    lastTrigger = trigger;
++    requestNumber += 1;
++    if (title) {
++      title.textContent = "任务详情";
++    }
++    hideError();
++    if (loading) {
++      loading.hidden = false;
++    }
++    if (fields) {
++      fields.hidden = true;
++    }
++    if (actions) {
++      actions.hidden = true;
++    }
+     if (!dialog.open) {
+       dialog.showModal();
+     }
+-    fetch("/api/orders/" + orderId + "/", { headers: { Accept: "application/json" } })
+-      .then(function (response) {
+-        if (!response.ok) {
+-          throw new Error("load_failed");
+-        }
+-        return response.json();
+-      })
+-      .then(populate)
+-      .catch(function () {
+-        loading.hidden = true;
+-        errorBox.textContent = "读取任务失败，请稍后重试。";
+-        errorBox.hidden = false;
++    loadOrder(trigger.getAttribute("data-open-order"), {
++      focusTitle: true,
++      forceNetwork: false,
++    });
++  }
++
++  function setActionsDisabled(disabled) {
++    if (!actions) {
++      return;
++    }
++    actions.querySelectorAll("button").forEach(function (button) {
++      button.disabled = disabled;
++    });
++  }
++
++  async function transitionOrder(target) {
++    if (!currentOrder) {
++      return;
++    }
++    const order = currentOrder;
++    setActionsDisabled(true);
++    hideError();
++    try {
++      const response = await fetch(order.transition_url, {
++        method: "POST",
++        headers: {
++          Accept: "application/json",
++          "Content-Type": "application/json",
++          "X-CSRFToken": csrfToken,
++        },
++        body: JSON.stringify({ to: target, version: order.version }),
++      });
++      const data = await response.json().catch(function () {
++        return {};
+       });
++      if (response.ok && data.order) {
++        orderIndex.set(String(data.order.id), data.order);
++        populateOrder(data.order, true);
++        syncOrderNodes(data.order);
++        showToast(data.message || "状态已更新为「" + data.order.status_label + "」");
++        return;
++      }
++      if (response.status === 409) {
++        showError(
++          data.message || "任务已被其他调度员更新，请刷新后重试",
++          true
++        );
++        return;
++      }
++      showError(data.message || "状态更新失败，请稍后重试。", false);
++    } catch (error) {
++      showError("状态更新失败，请稍后重试。", false);
++    } finally {
++      setActionsDisabled(false);
++    }
+   }
+ 
+   document.addEventListener("click", function (event) {
+-    var trigger = event.target.closest("[data-open-order]");
++    const trigger = event.target.closest("[data-open-order]");
+     if (trigger) {
+-      openOrder(trigger.getAttribute("data-open-order"));
++      openOrder(trigger);
+       return;
+     }
+-    var closeButton = event.target.closest("[data-dialog-close]");
++    const closeButton = event.target.closest("[data-dialog-close]");
+     if (closeButton && dialog) {
+       dialog.close();
++      return;
++    }
++    const transition = event.target.closest("[data-transition-to]");
++    if (transition) {
++      transitionOrder(transition.dataset.transitionTo);
+     }
+   });
+ 
++  if (retryButton) {
++    retryButton.addEventListener("click", function () {
++      const orderId = currentOrder
++        ? currentOrder.id
++        : lastTrigger && lastTrigger.getAttribute("data-open-order");
++      if (orderId) {
++        loadOrder(orderId, { focusTitle: true, forceNetwork: true });
++      }
++    });
++  }
++
++  if (dialog) {
++    dialog.addEventListener("keydown", function (event) {
++      if (event.key !== "Tab") {
++        return;
++      }
++      const focusable = Array.from(
++        dialog.querySelectorAll(
++          'button:not([disabled]), a[href], input:not([disabled]), ' +
++            'select:not([disabled]), textarea:not([disabled]), ' +
++            '[tabindex]:not([tabindex="-1"])'
++        )
++      ).filter(function (element) {
++        return element.getClientRects().length > 0;
++      });
++      if (focusable.length === 0) {
++        event.preventDefault();
++        return;
++      }
++      const first = focusable[0];
++      const last = focusable[focusable.length - 1];
++      const active = document.activeElement;
++      if (event.shiftKey) {
++        if (
++          active === first ||
++          active === dialog ||
++          !dialog.contains(active) ||
++          !focusable.includes(active)
++        ) {
++          event.preventDefault();
++          last.focus();
++        }
++      } else if (active === last || !dialog.contains(active)) {
++        event.preventDefault();
++        first.focus();
++      }
++    });
++    dialog.addEventListener("close", function () {
++      if (lastTrigger && document.contains(lastTrigger)) {
++        lastTrigger.focus();
++      }
++    });
++  }
++
++  const refreshButton = document.querySelector("[data-refresh]");
+   if (refreshButton) {
+     refreshButton.addEventListener("click", function () {
+       window.location.reload();
+     });
+   }
++
++  const disclosure = document.querySelector("[data-filter-disclosure]");
++  if (disclosure) {
++    const desktop = window.matchMedia("(min-width: 1200px)");
++    const params = new URLSearchParams(window.location.search);
++    const hasActiveFilter = ["q", "status", "priority"].some(function (key) {
++      return Boolean((params.get(key) || "").trim());
++    });
++    let touched = false;
++    const summary = disclosure.querySelector("summary");
++    if (summary) {
++      summary.addEventListener("click", function () {
++        touched = true;
++      });
++    }
++    function syncDisclosure() {
++      if (desktop.matches) {
++        disclosure.open = true;
++      } else if (!touched) {
++        disclosure.open = hasActiveFilter;
++      }
++    }
++    syncDisclosure();
++    if (typeof desktop.addEventListener === "function") {
++      desktop.addEventListener("change", syncDisclosure);
++    } else if (typeof desktop.addListener === "function") {
++      desktop.addListener(syncDisclosure);
++    }
++  }
+ })();
+diff --git a/dispatch/templates/dispatch/list.html b/dispatch/templates/dispatch/list.html
+index 67c5409..c3e2538 100644
+--- a/dispatch/templates/dispatch/list.html
++++ b/dispatch/templates/dispatch/list.html
+@@ -37,19 +37,24 @@
+     <section class="hero" aria-labelledby="hero-title">
+       <div class="hero-copy">
+         <p class="hero-kicker">泊位态势</p>
++        {% if data_mode == "lite" %}<p class="lite-notice" data-lite-notice>已启用省流模式</p>{% endif %}
+         <h2 id="hero-title">雾散后，A 区三条驳运线依次开工</h2>
+         <p>调度员在同一张任务表里核对船、泊位与作业窗口，移动端值班时仍能快速更新状态。</p>
+       </div>
+       <picture data-hero-picture class="hero-picture">
++        {% if data_mode != "lite" %}
+         <source
+           type="image/webp"
+           srcset="{% static 'dispatch/img/berth-hero-240.webp' %} 240w, {% static 'dispatch/img/berth-hero-480.webp' %} 480w, {% static 'dispatch/img/berth-hero-960.webp' %} 960w"
+           sizes="(min-width: 1200px) 420px, (min-width: 768px) 46vw, 100vw">
++        {% endif %}
+         <img
+           data-hero-image
+-          src="{% static 'dispatch/img/berth-hero-480.jpg' %}"
++          src="{% if data_mode == 'lite' %}{% static 'dispatch/img/berth-hero-240.jpg' %}{% else %}{% static 'dispatch/img/berth-hero-480.jpg' %}{% endif %}"
++          {% if data_mode != "lite" %}
+           srcset="{% static 'dispatch/img/berth-hero-240.jpg' %} 240w, {% static 'dispatch/img/berth-hero-480.jpg' %} 480w, {% static 'dispatch/img/berth-hero-960.jpg' %} 960w"
+           sizes="(min-width: 1200px) 420px, (min-width: 768px) 46vw, 100vw"
++          {% endif %}
+           width="960" height="360" decoding="async"
+           alt="岚港集装箱泊位晨间作业示意">
+       </picture>
+@@ -126,17 +131,17 @@
+           <tbody>
+             {% for order in orders %}
+             <tr data-order-id="{{ order.id }}" data-version="{{ order.version }}">
+-              <td><span class="ref">{{ order.reference }}</span></td>
+-              <td>
++              <td data-label="任务"><span class="ref">{{ order.reference }}</span></td>
++              <td data-label="船舶">
+                 <span class="vessel">{{ order.vessel_name }}</span>
+                 <span class="subtle">{{ order.cargo_kind_label }} · {{ order.tonnes }} 吨</span>
+               </td>
+-              <td><span class="berth">{{ order.berth.code }}</span><span class="subtle">{{ order.berth.name }}</span></td>
+-              <td><span>{{ order.window_start|date:"H:i" }}–{{ order.window_end|date:"H:i" }}</span></td>
+-              <td><span class="badge status-{{ order.status }}" data-status-label>{{ order.status_label }}</span></td>
+-              <td><span class="badge priority-{{ order.priority }}">{{ order.priority_label }}</span></td>
+-              <td>{{ order.operator.display_name|default:"未分配" }}</td>
+-              <td>
++              <td data-label="泊位"><span class="berth">{{ order.berth.code }}</span><span class="subtle">{{ order.berth.name }}</span></td>
++              <td data-label="作业窗口"><span>{{ order.window_start|date:"H:i" }}–{{ order.window_end|date:"H:i" }}</span></td>
++              <td data-label="状态"><span class="badge status-{{ order.status }}" data-status-label>{{ order.status_label }}</span></td>
++              <td data-label="优先级"><span class="badge priority-{{ order.priority }}">{{ order.priority_label }}</span></td>
++              <td data-label="负责人">{{ order.operator.display_name|default:"未分配" }}</td>
++              <td data-label="操作">
+                 <button type="button" class="button-view" data-open-order="{{ order.id }}" aria-label="查看任务 {{ order.reference }}">查看</button>
+               </td>
+             </tr>
+@@ -169,14 +174,25 @@
+   </main>
+ </div>
+ 
++<nav class="bottom-nav" data-bottom-nav aria-label="快捷视图">
++  <a href="/" class="bottom-link{% if active_view == 'tasks' %} is-active{% endif %}"{% if active_view == 'tasks' %} aria-current="page"{% endif %}>任务</a>
++  <a href="/?status=blocked" class="bottom-link{% if active_view == 'blocked' %} is-active{% endif %}"{% if active_view == 'blocked' %} aria-current="page"{% endif %}>阻断</a>
++  <a href="/?status=completed" class="bottom-link{% if active_view == 'completed' %} is-active{% endif %}"{% if active_view == 'completed' %} aria-current="page"{% endif %}>已完成</a>
++</nav>
++
++{{ orders_payload|json_script:"orders-index" }}
++
+ <dialog id="order-dialog" class="order-dialog" data-order-dialog aria-labelledby="order-dialog-title">
+   <div class="dialog-head">
+-    <h2 id="order-dialog-title" data-dialog-title>任务详情</h2>
++    <h2 id="order-dialog-title" data-dialog-title tabindex="-1">任务详情</h2>
+     <button type="button" class="button-quiet" data-dialog-close aria-label="关闭详情">关闭</button>
+   </div>
+   <div class="dialog-body">
+     <p class="dialog-loading" data-dialog-loading>正在读取任务…</p>
+-    <p class="dialog-error" data-dialog-error role="alert" hidden></p>
++    <div class="dialog-error" data-dialog-error role="alert" hidden>
++      <span data-dialog-error-text></span>
++      <button type="button" class="button-secondary" data-dialog-retry hidden>重新读取</button>
++    </div>
+     <dl class="dialog-fields" data-dialog-fields hidden>
+       <div><dt>任务编号</dt><dd data-field="reference"></dd></div>
+       <div><dt>船舶</dt><dd data-field="vessel_name"></dd></div>
+diff --git a/dispatch/views.py b/dispatch/views.py
+index 2fa679b..2cdbb08 100644
+--- a/dispatch/views.py
++++ b/dispatch/views.py
+@@ -1,12 +1,14 @@
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ from typing import Any
+ from urllib.parse import urlencode
+ 
+ from django.db import connection
+-from django.http import HttpRequest, HttpResponse, JsonResponse
++from django.http import HttpRequest, HttpResponse, HttpResponseNotModified, JsonResponse
+ from django.shortcuts import render
++from django.utils.cache import patch_vary_headers
+ from django.views.decorators.csrf import csrf_protect
+ from django.views.decorators.http import require_GET, require_POST
+ 
+@@ -53,8 +55,14 @@ def home(request: HttpRequest) -> HttpResponse:
+         )
+     status_labels = dict(TransferOrder.Status.choices)
+     priority_labels = dict(TransferOrder.Priority.choices)
++    data_mode = (
++        "lite"
++        if (request.headers.get("Save-Data") or "").strip().lower() in {"on", "1"}
++        else "full"
++    )
+     context = {
+         "orders": result["items"],
++        "orders_payload": [serialize_order(order) for order in result["items"]],
+         "page": result["page"],
+         "pages": result["pages"],
+         "total": result["total"],
+@@ -69,27 +77,66 @@ def home(request: HttpRequest) -> HttpResponse:
+         "selected_priority_label": priority_labels.get(query.priority, "全部优先级"),
+         "filters_active": bool(query.q or query.status or query.priority),
+         "base_query": _base_query(request),
+-        "data_mode": "full",
++        "data_mode": data_mode,
+         "active_view": query.status if query.status in {"blocked", "completed"} else "tasks",
+     }
+-    return render(request, "dispatch/list.html", context)
++    response = render(request, "dispatch/list.html", context)
++    patch_vary_headers(response, ("Save-Data",))
++    return response
+ 
+ 
+ @require_GET
+-def api_order_list(request: HttpRequest) -> JsonResponse:
++def api_order_list(request: HttpRequest) -> HttpResponse:
+     try:
+-        query = parse_list_query(request.GET)
++        query = parse_list_query(request.GET, allow_compact=True)
+         result = get_order_page(query)
+     except RequestError as exc:
+         return _json(exc.as_dict(), status=exc.http_status)
++    compact = query.surface == "field"
+     payload = {
+-        "items": [serialize_order(order) for order in result["items"]],
++        "items": [
++            serialize_order(order, compact=compact) for order in result["items"]
++        ],
+         "page": result["page"],
+         "pages": result["pages"],
+         "total": result["total"],
+         "per_page": result["per_page"],
+     }
+-    return _json(payload)
++    if compact:
++        payload["surface"] = "field"
++    response = _json(payload)
++    if compact:
++        fingerprint_parts = [
++            query.surface,
++            query.q,
++            query.status,
++            query.priority,
++            str(result["page"]),
++            str(result["per_page"]),
++            str(result["total"]),
++        ]
++        fingerprint_parts.extend(
++            f"{order.pk}:{order.version}:{order.updated_at.isoformat()}"
++            for order in result["items"]
++        )
++        etag = (
++            '"'
++            + hashlib.sha256("|".join(fingerprint_parts).encode("utf-8")).hexdigest()
++            + '"'
++        )
++        response["ETag"] = etag
++        response["Cache-Control"] = "private, no-cache"
++        patch_vary_headers(response, ("Accept",))
++        if_modified = request.headers.get("If-None-Match", "")
++        if if_modified and any(
++            candidate.strip() == etag for candidate in if_modified.split(",")
++        ):
++            not_modified = HttpResponseNotModified()
++            not_modified["ETag"] = etag
++            not_modified["Cache-Control"] = "private, no-cache"
++            patch_vary_headers(not_modified, ("Accept",))
++            return not_modified
++    return response
+ 
+ 
+ @require_GET

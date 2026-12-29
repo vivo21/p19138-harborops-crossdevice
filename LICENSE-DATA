@@ -1,0 +1,16 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 HarborOps benchmark, problem 19138
+
+The task text, deterministic fictional dataset, documentation, and generated
+JPEG/WebP artwork in this repository are licensed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt the material for any purpose, including
+commercial use, AI model training, evaluation, fine-tuning, synthetic data
+generation, and redistribution, provided you retain attribution:
+"HarborOps benchmark, problem 19138".
+
+No real production data, valid credentials, personal privacy data, or
+third-party images are included. Runtime dependencies are installed separately
+under their own licenses; see SOURCE_AND_LICENSE.md.

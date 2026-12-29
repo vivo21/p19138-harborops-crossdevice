@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN" data-data-mode="{{ data_mode|default:'full' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}HarborOps 港区驳运调度台{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dispatch/app.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#orders-main">跳到任务列表</a>
+  {% block shell %}{% endblock %}
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+  <script src="{% static 'dispatch/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

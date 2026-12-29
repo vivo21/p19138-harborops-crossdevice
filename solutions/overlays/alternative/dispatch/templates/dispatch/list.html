@@ -1,0 +1,211 @@
+{% extends "dispatch/base.html" %}
+{% load static %}
+
+{% block title %}今日驳运任务 · HarborOps{% endblock %}
+
+{% block shell %}
+<div class="shell">
+  <aside class="sidebar" data-sidebar aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <div>
+        <strong>HarborOps</strong>
+        <span>岚港驳运调度</span>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="任务视图">
+      <a href="/" class="nav-link{% if active_view == 'tasks' %} is-active{% endif %}"{% if active_view == 'tasks' %} aria-current="page"{% endif %}>任务</a>
+      <a href="/?status=blocked" class="nav-link{% if active_view == 'blocked' %} is-active{% endif %}"{% if active_view == 'blocked' %} aria-current="page"{% endif %}>阻断</a>
+      <a href="/?status=completed" class="nav-link{% if active_view == 'completed' %} is-active{% endif %}"{% if active_view == 'completed' %} aria-current="page"{% endif %}>已完成</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      调度席在线
+    </div>
+  </aside>
+
+  <main class="main" id="orders-main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">岚港调度中心</p>
+        <h1>今日驳运任务</h1>
+        <p class="lede">共 {{ total }} 条任务，按紧急程度与作业窗口排序。</p>
+      </div>
+      <button type="button" class="button-quiet" data-refresh aria-label="刷新任务列表">刷新</button>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">泊位态势</p>
+        {% if data_mode == "lite" %}<p class="lite-notice" data-lite-notice>已启用省流模式</p>{% endif %}
+        <h2 id="hero-title">雾散后，A 区三条驳运线依次开工</h2>
+        <p>调度员在同一张任务表里核对船、泊位与作业窗口，移动端值班时仍能快速更新状态。</p>
+      </div>
+      <picture data-hero-picture class="hero-picture">
+        {% if data_mode != "lite" %}
+        <source
+          type="image/webp"
+          srcset="{% static 'dispatch/img/berth-hero-240.webp' %} 240w, {% static 'dispatch/img/berth-hero-480.webp' %} 480w, {% static 'dispatch/img/berth-hero-960.webp' %} 960w"
+          sizes="(min-width: 1200px) 420px, (min-width: 768px) 46vw, 100vw">
+        {% endif %}
+        <img
+          data-hero-image
+          src="{% if data_mode == 'lite' %}{% static 'dispatch/img/berth-hero-240.jpg' %}{% else %}{% static 'dispatch/img/berth-hero-480.jpg' %}{% endif %}"
+          {% if data_mode != "lite" %}
+          srcset="{% static 'dispatch/img/berth-hero-240.jpg' %} 240w, {% static 'dispatch/img/berth-hero-480.jpg' %} 480w, {% static 'dispatch/img/berth-hero-960.jpg' %} 960w"
+          sizes="(min-width: 1200px) 420px, (min-width: 768px) 46vw, 100vw"
+          {% endif %}
+          width="960" height="360" decoding="async"
+          alt="岚港集装箱泊位晨间作业示意">
+      </picture>
+    </section>
+
+    <section class="stats" aria-label="任务状态概览">
+      <a class="stat-card stat-scheduled" href="/?status=scheduled">
+        <span>待作业</span><strong data-summary="scheduled">{{ summary.scheduled }}</strong>
+      </a>
+      <a class="stat-card stat-working" href="/?status=working">
+        <span>作业中</span><strong data-summary="working">{{ summary.working }}</strong>
+      </a>
+      <a class="stat-card stat-completed" href="/?status=completed">
+        <span>已完成</span><strong data-summary="completed">{{ summary.completed }}</strong>
+      </a>
+      <a class="stat-card stat-blocked" href="/?status=blocked">
+        <span>已阻断</span><strong data-summary="blocked">{{ summary.blocked }}</strong>
+      </a>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">任务列表</h2>
+        <p>筛选：{{ selected_status_label }} · {{ selected_priority_label }}{% if q %} · 搜索「{{ q }}」{% endif %}</p>
+      </div>
+
+      <details class="filter-disclosure" data-filter-disclosure open>
+        <summary>筛选</summary>
+        <form class="filter-form" method="get" action="/" data-filter-form>
+          <div class="field field-search">
+            <label for="filter-q">搜索任务</label>
+            <input id="filter-q" name="q" type="search" value="{{ q }}" maxlength="80" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter-status">任务状态</label>
+            <select id="filter-status" name="status">
+              <option value="">全部状态</option>
+              {% for value, label in status_choices %}
+              <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-priority">优先级</label>
+            <select id="filter-priority" name="priority">
+              <option value="">全部优先级</option>
+              {% for value, label in priority_choices %}
+              <option value="{{ value }}"{% if selected_priority == value %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="button-primary">应用筛选</button>
+            <a class="button-secondary" href="/">清除</a>
+          </div>
+        </form>
+      </details>
+
+      {% if orders %}
+      <div class="table-wrap">
+        <table class="orders-table" data-order-table aria-label="驳运任务列表">
+          <thead>
+            <tr>
+              <th scope="col">任务</th>
+              <th scope="col">船舶 / 货种</th>
+              <th scope="col">泊位</th>
+              <th scope="col">作业窗口</th>
+              <th scope="col">状态</th>
+              <th scope="col">优先级</th>
+              <th scope="col">负责人</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr data-order-id="{{ order.id }}" data-version="{{ order.version }}">
+              <td data-label="任务"><span class="ref">{{ order.reference }}</span></td>
+              <td data-label="船舶">
+                <span class="vessel">{{ order.vessel_name }}</span>
+                <span class="subtle">{{ order.cargo_kind_label }} · {{ order.tonnes }} 吨</span>
+              </td>
+              <td data-label="泊位"><span class="berth">{{ order.berth.code }}</span><span class="subtle">{{ order.berth.name }}</span></td>
+              <td data-label="作业窗口"><span>{{ order.window_start|date:"H:i" }}–{{ order.window_end|date:"H:i" }}</span></td>
+              <td data-label="状态"><span class="badge status-{{ order.status }}" data-status-label>{{ order.status_label }}</span></td>
+              <td data-label="优先级"><span class="badge priority-{{ order.priority }}">{{ order.priority_label }}</span></td>
+              <td data-label="负责人">{{ order.operator.display_name|default:"未分配" }}</td>
+              <td data-label="操作">
+                <button type="button" class="button-view" data-open-order="{{ order.id }}" aria-label="查看任务 {{ order.reference }}">查看</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state" data-empty-state>
+        <h2>没有符合条件的任务</h2>
+        <p>可以调整搜索词或状态筛选后重试。</p>
+        <a class="button-primary" href="/">清除筛选</a>
+      </div>
+      {% endif %}
+
+      {% if pages > 1 %}
+      <nav class="pagination" aria-label="任务分页">
+        {% if page > 1 %}
+        <a class="pager" rel="prev" href="?{% if base_query %}{{ base_query }}&{% endif %}page={{ page|add:'-1' }}">上一页</a>
+        {% endif %}
+        <span class="page-status">第 {{ page }} / {{ pages }} 页</span>
+        {% if page < pages %}
+        <a class="pager" rel="next" href="?{% if base_query %}{{ base_query }}&{% endif %}page={{ page|add:'1' }}">下一页</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </section>
+
+    <footer class="page-foot">虚构调度数据 · 仅用于 HarborOps 题包 · 岚港调度中心</footer>
+  </main>
+</div>
+
+<nav class="bottom-nav" data-bottom-nav aria-label="快捷视图">
+  <a href="/" class="bottom-link{% if active_view == 'tasks' %} is-active{% endif %}"{% if active_view == 'tasks' %} aria-current="page"{% endif %}>任务</a>
+  <a href="/?status=blocked" class="bottom-link{% if active_view == 'blocked' %} is-active{% endif %}"{% if active_view == 'blocked' %} aria-current="page"{% endif %}>阻断</a>
+  <a href="/?status=completed" class="bottom-link{% if active_view == 'completed' %} is-active{% endif %}"{% if active_view == 'completed' %} aria-current="page"{% endif %}>已完成</a>
+</nav>
+
+{{ orders_payload|json_script:"orders-index" }}
+
+<dialog id="order-dialog" class="order-dialog" data-order-dialog aria-labelledby="order-dialog-title">
+  <div class="dialog-head">
+    <h2 id="order-dialog-title" data-dialog-title tabindex="-1">任务详情</h2>
+    <button type="button" class="button-quiet" data-dialog-close aria-label="关闭详情">关闭</button>
+  </div>
+  <div class="dialog-body">
+    <p class="dialog-loading" data-dialog-loading>正在读取任务…</p>
+    <div class="dialog-error" data-dialog-error role="alert" hidden>
+      <span data-dialog-error-text></span>
+      <button type="button" class="button-secondary" data-dialog-retry hidden>重新读取</button>
+    </div>
+    <dl class="dialog-fields" data-dialog-fields hidden>
+      <div><dt>任务编号</dt><dd data-field="reference"></dd></div>
+      <div><dt>船舶</dt><dd data-field="vessel_name"></dd></div>
+      <div><dt>泊位</dt><dd data-field="berth"></dd></div>
+      <div><dt>作业窗口</dt><dd data-field="window"></dd></div>
+      <div><dt>状态</dt><dd data-field="status"></dd></div>
+      <div><dt>优先级</dt><dd data-field="priority"></dd></div>
+      <div><dt>负责人</dt><dd data-field="operator"></dd></div>
+      <div><dt>货种与吨位</dt><dd data-field="cargo"></dd></div>
+      <div><dt>货况备注</dt><dd data-field="notes"></dd></div>
+      <div><dt>数据版本</dt><dd data-field="version"></dd></div>
+    </dl>
+  </div>
+  <div class="dialog-actions" data-dialog-actions hidden></div>
+</dialog>
+{% endblock %}
