@@ -52,7 +52,7 @@ evidence/runs/visible-alternative.txt
 - 补丁应用：`scripts/patch_utils.py` 强制临时副本位于 Git 工作树之外，并在 `git apply` 后逐文件
   检查候选专属标记；`run_verifier.py`、`capture_evidence.py`、`collect_evidence.py`、
   `run_visible_tests.py` 共用该入口。`verifier-reference.txt` 中记录的系统路径为
-  `C:\Users\Hzj\AppData\Local\Temp\harborops-verify-...`，不是仓库内 `.tmp`；失败时非零退出。
+  `%TEMP%\harborops-verify-...`，不是仓库内 `.tmp`；失败时非零退出。
 - 时区：reference 与 alternative 的 `formatWindow` 显式使用 `timeZone: "Asia/Shanghai"`；
   `test_03_dialog_focus.py::test_c_dialog_window_uses_asia_shanghai_in_utc_browser` 在 UTC 浏览器中
   校验列表与弹窗均为 06:00–08:00。
@@ -63,6 +63,9 @@ evidence/runs/visible-alternative.txt
   并注明 `workspace/` 是桌面基线。
 - 独立复核：`INDEPENDENT_REVIEW.md` 记录独立复核子代理对受审 commit `eeaac96` 的 PASS 签批、
   六候选实跑、反向验证、命令与原始输出；复核者为独立 AI 子代理，不是人类工程师签名（限制已写入记录）。
+- 公开脱敏（第 2 轮 low 缺陷）：`EVIDENCE.md`、`INDEPENDENT_REVIEW.md` 与 `evidence/runs/verifier-*.txt`
+  中的机器临时目录前缀已替换为 `%TEMP%`，文本换行按仓库 LF 规则归一化；命令、测试计数、失败名、
+  退出码和结论保持原样。
 
 ## 3. 反向验证
 
@@ -128,6 +131,10 @@ manifest 在 `evidence/screenshots/manifest.json`。截图覆盖主视图三断�
 
 ## 7. 当前状态
 
-本轮已修复第 1 轮独立审查提出的 5 项缺陷并全量重跑六候选、可见测试、截图与证据；独立复核子代理
-对受审 commit `eeaac96` 签批 PASS（详见 `INDEPENDENT_REVIEW.md`），没有推送到交付仓库 `main`，
-没有向 ClawHunt 提交 solution，`finalization.json` 未生成；当前等待工作台第 2 轮独立审查/放行。
+已修复第 1 轮独立审查提出的 5 项缺陷并全量重跑六候选、可见测试、截图与证据；第 2 轮技术复核
+确认 `reference` / `alternative` 各 38/38、16 张截图、包检查与链接门禁通过。但第 2 轮审查仍为
+**fail**：AC3 要求人类/具备资质的独立工程师签批（或客户/平台书面豁免），现有
+`INDEPENDENT_REVIEW.md` 是 AI 独立复核子代理的签批，不能替代人类签批；本会话无人值守且不伪造
+人工签名，因此该项为外部阻塞（详见任务交接目录 `blocker.md`）。公开仓库中的本机用户名/临时路径
+已脱敏为 `%TEMP%`。没有推送到交付仓库 `main`，没有向 ClawHunt 提交 solution，`finalization.json`
+未生成；当前处于阻塞状态，不放行。

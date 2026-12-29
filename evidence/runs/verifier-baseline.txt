@@ -3,7 +3,7 @@ command=scripts/run_verifier.py --candidate baseline -- -q --tb=line
 returncode=1
 
 verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
-candidate=baseline workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-baseline-ycfwg19g\app
+candidate=baseline workspace=%TEMP%\harborops-verify-baseline-ycfwg19g\app
 ...FFFF....FF..F.F..FFFFFFF.FFFF.F.F.F                                   [100%]
 ================================== FAILURES ===================================
 E   assert 400 == 200

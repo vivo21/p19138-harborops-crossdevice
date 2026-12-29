@@ -14,7 +14,7 @@
 ## 1. 执行者身份与复核边界
 
 - 执行者是 lead 委派的独立复核子代理，在独立上下文中工作；不是本轮代码作者，也不是实现会话成员。
-- 只修改了本文件 `INDEPENDENT_REVIEW.md`。没有修改仓库中任何其他文件；没有运行 `collect_evidence.py`、`capture_evidence.py`、`run_visible_tests.py`，没有重写任何证据或截图。临时测试文件全部放在系统临时目录（`C:\Users\Hzj\AppData\Local\Temp\...`），不在仓库内。
+- 只修改了本文件 `INDEPENDENT_REVIEW.md`。没有修改仓库中任何其他文件；没有运行 `collect_evidence.py`、`capture_evidence.py`、`run_visible_tests.py`，没有重写任何证据或截图。临时测试文件全部放在系统临时目录（`%TEMP%\...`），不在仓库内。
 - 没有调用任何会改变平台状态的接口。本报告是 AI 独立工程复核记录，不构成人类工程师签批。
 
 ---
@@ -59,13 +59,13 @@ review-p19138
 > .venv\Scripts\python scripts/run_verifier.py --candidate reference -- -q --tb=line
 verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
 applied-patch=reference.patch
-candidate=reference workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-reference-_tf8q1vb\app
+candidate=reference workspace=%TEMP%\harborops-verify-reference-_tf8q1vb\app
 ......................................                                   [100%]
 38 passed in 50.38s
 verifier-exit-code=0
 ```
 
-原始输出另存于系统临时目录（不在仓库内）：`C:\Users\Hzj\AppData\Local\Temp\p19138-r2-reference.txt`；`EXIT=0`。
+原始输出另存于系统临时目录（不在仓库内）：`%TEMP%\p19138-r2-reference.txt`；`EXIT=0`。
 
 ### 3.3 `alternative` 候选
 
@@ -73,32 +73,32 @@ verifier-exit-code=0
 > .venv\Scripts\python scripts/run_verifier.py --candidate alternative -- -q --tb=line
 verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
 applied-patch=alternative.patch
-candidate=alternative workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-alternative-8lv7tozy\app
+candidate=alternative workspace=%TEMP%\harborops-verify-alternative-8lv7tozy\app
 ......................................                                   [100%]
 38 passed in 51.61s
 verifier-exit-code=0
 ```
 
-原始输出：`C:\Users\Hzj\AppData\Local\Temp\p19138-r2-alternative.txt`；`EXIT=0`。
+原始输出：`%TEMP%\p19138-r2-alternative.txt`；`EXIT=0`。
 
 ### 3.4 `baseline` 候选
 
 ```text
 > .venv\Scripts\python scripts/run_verifier.py --candidate baseline -- -q --tb=line
-candidate=baseline workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-baseline-awig6no4\app
+candidate=baseline workspace=%TEMP%\harborops-verify-baseline-awig6no4\app
 ...
 22 failed, 16 passed in 145.43s (0:02:25)
 verifier-exit-code=1
 ```
 
-关键失败类：`test_06_compact_api.py` 4 条、`test_01_layout.py` 平板/手机布局、`test_02_filter_navigation.py` 手机筛选与底部导航、`test_03_dialog_focus.py` 7 条交互、`test_04_transition_contract.py` 2 条浏览器流转、`test_05_media_savedata.py` 3 条、`test_08_accessibility.py` 2 条。原始输出：`C:\Users\Hzj\AppData\Local\Temp\p19138-r2-baseline.txt`；`EXIT=1`。
+关键失败类：`test_06_compact_api.py` 4 条、`test_01_layout.py` 平板/手机布局、`test_02_filter_navigation.py` 手机筛选与底部导航、`test_03_dialog_focus.py` 7 条交互、`test_04_transition_contract.py` 2 条浏览器流转、`test_05_media_savedata.py` 3 条、`test_08_accessibility.py` 2 条。原始输出：`%TEMP%\p19138-r2-baseline.txt`；`EXIT=1`。
 
 ### 3.5 三类规避解
 
 ```text
 > .venv\Scripts\python scripts/run_verifier.py --candidate evade-1 -- -q --tb=line
 applied-patch=evade-1.patch
-candidate=evade-1 workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-evade-1-9bc5r5eq\app
+candidate=evade-1 workspace=%TEMP%\harborops-verify-evade-1-9bc5r5eq\app
 ...
 19 failed, 19 passed in 85.81s (0:01:25)
 verifier-exit-code=1
@@ -107,7 +107,7 @@ verifier-exit-code=1
 ```text
 > .venv\Scripts\python scripts/run_verifier.py --candidate evade-2 -- -q --tb=line
 applied-patch=evade-2.patch
-candidate=evade-2 workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-evade-2-hj1xajla\app
+candidate=evade-2 workspace=%TEMP%\harborops-verify-evade-2-hj1xajla\app
 ...
 4 failed, 34 passed in 43.83s
 verifier-exit-code=1
@@ -116,7 +116,7 @@ verifier-exit-code=1
 ```text
 > .venv\Scripts\python scripts/run_verifier.py --candidate evade-3 -- -q --tb=line
 applied-patch=evade-3.patch
-candidate=evade-3 workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-evade-3-9imfm8bd\app
+candidate=evade-3 workspace=%TEMP%\harborops-verify-evade-3-9imfm8bd\app
 ...
 1 failed, 37 passed in 50.88s
 verifier-exit-code=1
@@ -128,7 +128,7 @@ verifier-exit-code=1
 - `evade-2`：`test_05_media_savedata.py` 的 4 条（`test_e_normal_picture_variants_are_valid_files`、`test_e_save_data_lite_mode_is_server_rendered`、`test_e_browser_uses_webp_variant_in_normal_mode`、`test_e_browser_save_data_page_uses_240_jpeg`），共 4 条。关键输出含 `assert 'save-data' in 'cookie'`、`assert 'full' == 'lite'`。
 - `evade-3`：`test_04_transition_contract.py::test_d_browser_conflict_preserves_state_then_allows_reread`，失败原文 `AssertionError: assert '任务已被其他调度员更新，请刷新后重试' in '不能从「作业中」变为「作业中」'`。
 
-原始输出分别位于 `C:\Users\Hzj\AppData\Local\Temp\p19138-r2-evade-1.txt`、`...-evade-2.txt`、`...-evade-3.txt`；三者 `EXIT=1`。
+原始输出分别位于 `%TEMP%\p19138-r2-evade-1.txt`、`...-evade-2.txt`、`...-evade-3.txt`；三者 `EXIT=1`。
 
 ### 3.6 包与清单校验（只读脚本）
 
@@ -148,11 +148,11 @@ PACKAGE_EXIT=0
 在临时目录复制 workspace 后，自行调用 `apply_patch_with_assertions`：
 
 ```text
-TEMP= C:\Users\Hzj\AppData\Local\Temp\p19138-review-patch-bmgm02ks
-WORKTREE_GUARD=RAISED RuntimeError temporary candidate must be outside any Git worktree; git resolved top-level C:/Users/Hzj/AppData/Local/Temp/p19138-review-patch-bmgm02ks/gitapp
+TEMP= %TEMP%\p19138-review-patch-bmgm02ks
+WORKTREE_GUARD=RAISED RuntimeError temporary candidate must be outside any Git worktree; git resolved top-level %TEMP%/p19138-review-patch-bmgm02ks/gitapp
 APPLY_OUTSIDE_GIT=OK
 MARKER_CHECK=NOT_TRIGGERED
-BAD_PATCH=RAISED CalledProcessError Command '['git', 'apply', '--check', 'C:\\Users\\Hzj\\AppData\\Local\\Temp\\p19138-review-patch-bmgm02ks\\bad.patch']' returned non-zero exit status 128.
+BAD_PATCH=RAISED CalledProcessError Command '['git', 'apply', '--check', '%TEMP%\\p19138-review-patch-bmgm02ks\\bad.patch']' returned non-zero exit status 128.
 ```
 
 说明：
@@ -162,7 +162,7 @@ BAD_PATCH=RAISED CalledProcessError Command '['git', 'apply', '--check', 'C:\\Us
 - 另做“只删掉 app.js 一个文件 diff”的部分补丁试验（保留原 LF）：
 
 ```text
-TEMP= C:\Users\Hzj\AppData\Local\Temp\p19138-review-partial-t6y3j2qj
+TEMP= %TEMP%\p19138-review-partial-t6y3j2qj
 DROPPED: diff --git a/dispatch/static/dispatch/app.js b/dispatch/static/dispatch/app.js
 PARTIAL_PATCH=RAISED RuntimeError patch marker missing in dispatch/static/dispatch/app.js: 'timeZone: "Asia/Shanghai"'
 ```
@@ -176,7 +176,7 @@ PARTIAL_PATCH=RAISED RuntimeError patch marker missing in dispatch/static/dispat
 在系统临时目录复制 workspace、应用 reference 补丁后，仅删除 `app.js` 的 `timeZone: "Asia/Shanghai"` 一行，再只跑新增 UTC 用例：
 
 ```text
-MUTANT_APP=C:\Users\Hzj\AppData\Local\Temp\p19138-review-mutant-qks63ctx\app
+MUTANT_APP=%TEMP%\p19138-review-mutant-qks63ctx\app
 F                                                                        [100%]
 =================================== FAILURES ===================================
 E   AssertionError: assert '22:00–00:00' == '06:00–08:00'
@@ -283,7 +283,7 @@ PACKAGE_EXIT=0
 证据：
 
 - `scripts/run_verifier.py:103-118` 使用 `tempfile.mkdtemp(prefix=f"harborops-verify-{candidate}-")`，副本在系统临时目录；`scripts/patch_utils.py:53-94` 先检查“不在任何 Git worktree”，再 `git apply --check`、`git apply`（均 `check=True`），随后逐文件校验 `REQUIRED_MARKERS`，并有 `FORBIDDEN_MARKERS`。
-- 本次从仓库根目录执行文档入口，reference 实际输出 `applied-patch=reference.patch`、`workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-reference-_tf8q1vb\app`，38 passed、`verifier-exit-code=0`；alternative 同样 38 passed。
+- 本次从仓库根目录执行文档入口，reference 实际输出 `applied-patch=reference.patch`、`workspace=%TEMP%\harborops-verify-reference-_tf8q1vb\app`，38 passed、`verifier-exit-code=0`；alternative 同样 38 passed。
 - 我的临时目录试验证明：Git worktree 内调用会被拒绝；截断补丁抛 `CalledProcessError`；只缺 app.js 的部分补丁被标记校验抓住（`patch marker missing ... timeZone`），不会静默退回 baseline。
 - `collect_evidence.py:34-66`、`run_visible_tests.py:32-66`、`capture_evidence.py:150-160` 也已改用系统临时目录并共用 `apply_patch_with_assertions`。
 

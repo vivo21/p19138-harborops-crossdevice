@@ -25,7 +25,7 @@
 |---|---|---|
 | 1. 任务说明、初始 workspace、参考解、verifier 齐全 | `TASK.md`、`workspace/`、`solutions/reference.patch`、`solutions/alternative.patch`、`verifier/` | `scripts/check_package.py` 包检查；`README.md` 目录表 |
 | 2. 环境能独立启动并稳定复现 | `requirements.txt`、`workspace/harborops/settings.py`（仅从 `DATABASE_URL` 取库）、迁移、固定种子、`scripts/run_verifier.py` | `evidence/environment.txt`、`verifier-baseline.txt`、`verifier-reference.txt`、`verifier-alternative.txt` |
-| 3. verifier 独立设计复核，覆盖功能/回归/正确性/交互 | `verifier/` 8 个测试模块 38 条；事实硬编码、原始 SQL 并发、真实 Edge 三视口、ETag 响应头；独立复核记录（PASS，绑定 `eeaac96`）见 `INDEPENDENT_REVIEW.md` | `verifier/README.md`、`EVIDENCE.md`、`INDEPENDENT_REVIEW.md`、`evidence/runs/` |
+| 3. verifier 独立设计复核，覆盖功能/回归/正确性/交互 | `verifier/` 8 个测试模块 38 条；事实硬编码、原始 SQL 并发、真实 Edge 三视口、ETag 响应头；AI 独立复核记录见 `INDEPENDENT_REVIEW.md`，但第 2 轮审查要求的人类/具备资质独立工程师签批或客户/平台书面豁免尚未取得——**当前阻塞** | `verifier/README.md`、`EVIDENCE.md`、`INDEPENDENT_REVIEW.md`、`evidence/runs/`、任务交接目录 `blocker.md` |
 | 4. 不完整/规避不通过，不同正确实现通过 | reference/alternative 各 38 通过；baseline 与三类 evade 的失败数见最新 `evidence/runs/verifier-*.txt` | `evidence/runs/verifier-*.txt`、`solutions/README.md` |
 | 5. 来源与授权说明 | `SOURCE_AND_LICENSE.md`、`LICENSE`、`LICENSE-DATA` | 原创作图脚本 `scripts/generate_assets.py`、虚构种子命令 |
 
