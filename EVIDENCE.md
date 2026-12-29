@@ -61,6 +61,8 @@ evidence/runs/visible-alternative.txt
   截图 `14-phone-detail-read-failure-390x844.png` 及 manifest 断言覆盖读取失败状态。
 - 目录自述：`AC_MATRIX.md` 已把跨端实现位置改为 `solutions/overlays/...` 与 `solutions/*.patch`，
   并注明 `workspace/` 是桌面基线。
+- 独立复核：`INDEPENDENT_REVIEW.md` 记录独立复核子代理对受审 commit `eeaac96` 的 PASS 签批、
+  六候选实跑、反向验证、命令与原始输出；复核者为独立 AI 子代理，不是人类工程师签名（限制已写入记录）。
 
 ## 3. 反向验证
 
@@ -126,6 +128,6 @@ manifest 在 `evidence/screenshots/manifest.json`。截图覆盖主视图三断�
 
 ## 7. 当前状态
 
-本轮已修复第 1 轮独立审查提出的 5 项缺陷并全量重跑六候选、可见测试、截图与证据；没有推送到
-交付仓库 `main`，没有向 ClawHunt 提交 solution，`finalization.json` 未生成。独立复核记录将
-在复核完成后追加；当前等待独立复核与工作台第 2 轮独立审查/放行。
+本轮已修复第 1 轮独立审查提出的 5 项缺陷并全量重跑六候选、可见测试、截图与证据；独立复核子代理
+对受审 commit `eeaac96` 签批 PASS（详见 `INDEPENDENT_REVIEW.md`），没有推送到交付仓库 `main`，
+没有向 ClawHunt 提交 solution，`finalization.json` 未生成；当前等待工作台第 2 轮独立审查/放行。

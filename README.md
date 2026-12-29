@@ -18,6 +18,7 @@
 | `scripts/` | 环境启动、素材生成、证据与发布前门禁脚本 |
 | `AC_MATRIX.md` | 题面 A–H 与平台 AC1–5 到实现、测试、截图的逐条映射 |
 | `EVIDENCE.md` | 运行环境、原始结果摘要、反向验证与复现步骤 |
+| `INDEPENDENT_REVIEW.md` | 独立复核代理的签批记录（受审 commit、范围、命令、原始输出、问题清单与身份限制） |
 | `MANIFEST.sha256` | 交付文件 SHA-256 总表 |
 | `SOURCE_AND_LICENSE.md` | 素材来源、授权范围与第三方组件许可 |
 
@@ -56,5 +57,6 @@ python -m venv .venv
 ## 状态
 
 第 1 轮独立审查发现的补丁应用、时区、边界验收与文档位置缺陷已修复并全量重跑；
-等待独立复核。本仓冻结期间只推公开审查分支，不推 `main`，不提交平台 solution。
+独立复核记录（PASS，绑定受审 commit `eeaac96`）见 `INDEPENDENT_REVIEW.md`，等待工作台
+第 2 轮独立审查/放行。本仓冻结期间只推公开审查分支，不推 `main`，不提交平台 solution。
 公开仓库地址：`vivo21/p19138-harborops-crossdevice`。

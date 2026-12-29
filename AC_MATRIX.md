@@ -25,7 +25,7 @@
 |---|---|---|
 | 1. 任务说明、初始 workspace、参考解、verifier 齐全 | `TASK.md`、`workspace/`、`solutions/reference.patch`、`solutions/alternative.patch`、`verifier/` | `scripts/check_package.py` 包检查；`README.md` 目录表 |
 | 2. 环境能独立启动并稳定复现 | `requirements.txt`、`workspace/harborops/settings.py`（仅从 `DATABASE_URL` 取库）、迁移、固定种子、`scripts/run_verifier.py` | `evidence/environment.txt`、`verifier-baseline.txt`、`verifier-reference.txt`、`verifier-alternative.txt` |
-| 3. verifier 独立设计复核，覆盖功能/回归/正确性/交互 | `verifier/` 8 个测试模块 38 条；事实硬编码、原始 SQL 并发、真实 Edge 三视口、ETag 响应头；独立复核正在本轮执行 | `verifier/README.md`、`EVIDENCE.md`、`evidence/runs/` |
+| 3. verifier 独立设计复核，覆盖功能/回归/正确性/交互 | `verifier/` 8 个测试模块 38 条；事实硬编码、原始 SQL 并发、真实 Edge 三视口、ETag 响应头；独立复核记录（PASS，绑定 `eeaac96`）见 `INDEPENDENT_REVIEW.md` | `verifier/README.md`、`EVIDENCE.md`、`INDEPENDENT_REVIEW.md`、`evidence/runs/` |
 | 4. 不完整/规避不通过，不同正确实现通过 | reference/alternative 各 38 通过；baseline 与三类 evade 的失败数见最新 `evidence/runs/verifier-*.txt` | `evidence/runs/verifier-*.txt`、`solutions/README.md` |
 | 5. 来源与授权说明 | `SOURCE_AND_LICENSE.md`、`LICENSE`、`LICENSE-DATA` | 原创作图脚本 `scripts/generate_assets.py`、虚构种子命令 |
 
@@ -36,4 +36,5 @@
 - `solutions/overlays/reference/` 与 `solutions/overlays/alternative/`：两套跨端实现源；`solutions/reference.patch` 与 `solutions/alternative.patch` 是实际交付补丁。
 - `verifier/test_01_layout.py` … `test_08_accessibility.py`：独立验收，不导入参考解内部函数计算期望值。
 - `evidence/screenshots/manifest.json`：16 张真实截图、尺寸、captions、AC 与 sha256。
+- `INDEPENDENT_REVIEW.md`：独立复核记录，含受审 commit、命令、原始输出、问题清单、签批与 AI 复核身份限制。
 - `MANIFEST.sha256`：提交后交付文件哈希总表。

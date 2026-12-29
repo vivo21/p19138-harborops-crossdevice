@@ -16,6 +16,7 @@ REQUIRED = [
     "README.md",
     "AC_MATRIX.md",
     "EVIDENCE.md",
+    "INDEPENDENT_REVIEW.md",
     "SOURCE_AND_LICENSE.md",
     "LICENSE",
     "LICENSE-DATA",
