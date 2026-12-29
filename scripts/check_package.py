@@ -92,7 +92,7 @@ def main() -> int:
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in text_suffixes:
             continue
-        if excluded_parts.intersection(path.parts):
+        if excluded_parts.intersection(path.relative_to(ROOT).parts):
             continue
         if path.name == ".env.local":
             continue
