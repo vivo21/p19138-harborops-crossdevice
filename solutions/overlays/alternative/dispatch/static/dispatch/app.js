@@ -16,17 +16,6 @@
   let lastTrigger = null;
   let toastTimer = null;
   let requestNumber = 0;
-  const orderIndex = new Map();
-
-  try {
-    const indexNode = document.getElementById("orders-index");
-    const seeds = JSON.parse((indexNode && indexNode.textContent) || "[]");
-    seeds.forEach(function (order) {
-      orderIndex.set(String(order.id), order);
-    });
-  } catch (error) {
-    // The network detail endpoint remains available as the fallback path.
-  }
 
   const transitionLabels = {
     scheduled: [["working", "开始作业"], ["blocked", "标记阻断"]],
@@ -75,7 +64,12 @@
   }
 
   function formatWindow(order) {
-    const options = { hour: "2-digit", minute: "2-digit", hour12: false };
+    const options = {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Shanghai",
+    };
     const start = new Date(order.window_start).toLocaleTimeString("zh-CN", options);
     const end = new Date(order.window_end).toLocaleTimeString("zh-CN", options);
     return start + "–" + end;
@@ -152,7 +146,6 @@
 
   async function loadOrder(orderId, options) {
     const focusTitle = !options || options.focusTitle !== false;
-    const forceNetwork = Boolean(options && options.forceNetwork);
     const requestId = ++requestNumber;
     hideError();
     if (loading) {
@@ -163,12 +156,6 @@
     }
     if (actions) {
       actions.hidden = true;
-    }
-    if (!forceNetwork && orderIndex.has(String(orderId))) {
-      if (requestId === requestNumber && dialog && dialog.open) {
-        populateOrder(orderIndex.get(String(orderId)), focusTitle);
-      }
-      return;
     }
     try {
       const response = await fetch("/api/orders/" + orderId + "/", {
@@ -181,7 +168,6 @@
       if (requestId !== requestNumber || !dialog || !dialog.open) {
         return;
       }
-      orderIndex.set(String(order.id), order);
       populateOrder(order, focusTitle);
     } catch (error) {
       if (requestId !== requestNumber) {
@@ -216,10 +202,7 @@
     if (!dialog.open) {
       dialog.showModal();
     }
-    loadOrder(trigger.getAttribute("data-open-order"), {
-      focusTitle: true,
-      forceNetwork: false,
-    });
+    loadOrder(trigger.getAttribute("data-open-order"), { focusTitle: true });
   }
 
   function setActionsDisabled(disabled) {
@@ -252,7 +235,6 @@
         return {};
       });
       if (response.ok && data.order) {
-        orderIndex.set(String(data.order.id), data.order);
         populateOrder(data.order, true);
         syncOrderNodes(data.order);
         showToast(data.message || "状态已更新为「" + data.order.status_label + "」");
@@ -296,7 +278,7 @@
         ? currentOrder.id
         : lastTrigger && lastTrigger.getAttribute("data-open-order");
       if (orderId) {
-        loadOrder(orderId, { focusTitle: true, forceNetwork: true });
+        loadOrder(orderId, { focusTitle: true });
       }
     });
   }

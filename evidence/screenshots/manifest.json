@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T03:50:21.195641+00:00",
+  "generated_at": "2026-12-29T04:39:42.262772+00:00",
   "candidate": "reference",
   "reference_patch": "solutions/reference.patch",
-  "reference_patch_sha256": "95f3c1fb834ce8a6a1397239295c6e7d06dca05b912a84a2b555dffa0aab28fe",
+  "reference_patch_sha256": "5d63816c57054b821e059c9371d990b5cdc0d3cade94f22661230f026e725f62",
   "screenshots": [
     {
       "file": "01-desktop-main-1440x900.png",
@@ -255,16 +255,42 @@
       "viewport": "phone",
       "width": 390,
       "height": 844,
-      "caption": "手机省流模式：Save-Data 请求返回 240w JPEG 单图，隐藏 WebP/多宽 srcset，并显示“已启用省流模式”。",
+      "caption": "手机省流模式：重置种子后概览为初始 7/7/7/6；Save-Data 请求返回 240w JPEG 单图，隐藏 WebP/多宽 srcset，并显示“已启用省流模式”。",
       "covers_ac": [
         "E"
       ],
       "assertions": {
         "save_data": true,
         "image": "berth-hero-240.jpg",
-        "picture_sources": 0
+        "picture_sources": 0,
+        "summary": {
+          "scheduled": 7,
+          "working": 7,
+          "completed": 7,
+          "blocked": 6
+        }
       },
-      "sha256": "646599967220b8bb51426ac91f43ece8a128ba70219ae9acd347cfc46bbd3fe1"
+      "sha256": "95f6af50eb27af27290ec711e64d8a35c0f1f2e8b1e596805f26ed58a1ee305e"
+    },
+    {
+      "file": "14-phone-detail-read-failure-390x844.png",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "caption": "手机详情读取失败：拦截详情请求返回 500 后，弹窗保持打开，显示“读取任务失败，请稍后重试。”与重新读取按钮，加载与字段区域隐藏。",
+      "covers_ac": [
+        "C",
+        "G"
+      ],
+      "assertions": {
+        "dialog_open": true,
+        "read_error_message": true,
+        "retry_visible": true,
+        "loading_hidden": true,
+        "fields_hidden": true,
+        "http_status_injected": 500
+      },
+      "sha256": "840f4ef3d8c63c3b716dd0d3ea5bdfeca63acb9d4897b40a0abff12a882f0777"
     }
   ]
 }

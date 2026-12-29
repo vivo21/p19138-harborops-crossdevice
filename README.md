@@ -38,15 +38,15 @@ python -m venv .venv
 ```
 
 `--candidate` 可取 `baseline`、`reference`、`alternative`、`evade-1`、`evade-2`、`evade-3`。
-统一入口会在临时副本中应用对应补丁，使用真实 PostgreSQL 和真实 Headless Edge 跑完整验收，
-不会修改当前 checkout。
+统一入口会把临时副本放到系统临时目录（Git 工作树之外），应用补丁后校验候选专属文件标记，
+再使用真实 PostgreSQL 和真实 Headless Edge 跑完整验收；不会修改当前 checkout。
 
 ## 本次实跑摘要
 
-- 独立验收固定为 35 条；`reference` 与 `alternative` 各 35/35 通过。
-- 初始 `baseline` 19 失败 / 16 通过；三类规避解分别 16 / 4 / 1 条失败。
+- 独立验收固定为 38 条；`reference` 与 `alternative` 各 38/38 通过。
+- 初始 `baseline` 22 失败 / 16 通过；三类规避解分别 19 / 4 / 1 条失败。
 - 可见 workspace 测试 10 条；基线、参考解、替代解均通过。
-- 15 张真实 viewport 截图（1440×900、1024×768、390×844）全部 sha256 互异，见
+- 16 张真实 viewport 截图（1440×900、1024×768、390×844）全部 sha256 互异，见
   `evidence/screenshots/manifest.json`。
 - 环境与原始输出见 `evidence/environment.txt` 与 `evidence/runs/`。
 
@@ -55,5 +55,6 @@ python -m venv .venv
 
 ## 状态
 
-已完成实现、独立验收和本地证据，等待独立审查。本仓冻结期间只推公开审查分支，不推 `main`，
-不提交平台 solution。公开仓库计划地址：`vivo21/p19138-harborops-crossdevice`。
+第 1 轮独立审查发现的补丁应用、时区、边界验收与文档位置缺陷已修复并全量重跑；
+等待独立复核。本仓冻结期间只推公开审查分支，不推 `main`，不提交平台 solution。
+公开仓库地址：`vivo21/p19138-harborops-crossdevice`。

@@ -180,8 +180,6 @@
   <a href="/?status=completed" class="bottom-link{% if active_view == 'completed' %} is-active{% endif %}"{% if active_view == 'completed' %} aria-current="page"{% endif %}>已完成</a>
 </nav>
 
-{{ orders_payload|json_script:"orders-index" }}
-
 <dialog id="order-dialog" class="order-dialog" data-order-dialog aria-labelledby="order-dialog-title">
   <div class="dialog-head">
     <h2 id="order-dialog-title" data-dialog-title tabindex="-1">任务详情</h2>

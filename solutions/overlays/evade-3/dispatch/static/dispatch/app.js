@@ -64,7 +64,12 @@
   }
 
   function formatWindow(order) {
-    const options = { hour: "2-digit", minute: "2-digit", hour12: false };
+    const options = {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Shanghai",
+    };
     const start = new Date(order.window_start).toLocaleTimeString("zh-CN", options);
     const end = new Date(order.window_end).toLocaleTimeString("zh-CN", options);
     return start + "–" + end;

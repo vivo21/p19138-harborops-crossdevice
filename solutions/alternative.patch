@@ -577,10 +577,10 @@ index e6f7bb5..0bf0dd2 100644
 +  }
 +}
 diff --git a/dispatch/static/dispatch/app.js b/dispatch/static/dispatch/app.js
-index 75a1053..eca253c 100644
+index 75a1053..8ee952f 100644
 --- a/dispatch/static/dispatch/app.js
 +++ b/dispatch/static/dispatch/app.js
-@@ -1,34 +1,116 @@
+@@ -1,34 +1,110 @@
  (function () {
    "use strict";
  
@@ -608,23 +608,7 @@ index 75a1053..eca253c 100644
 +  let lastTrigger = null;
 +  let toastTimer = null;
 +  let requestNumber = 0;
-+  const orderIndex = new Map();
 +
-+  try {
-+    const indexNode = document.getElementById("orders-index");
-+    const seeds = JSON.parse((indexNode && indexNode.textContent) || "[]");
-+    seeds.forEach(function (order) {
-+      orderIndex.set(String(order.id), order);
-+    });
-+  } catch (error) {
-+    // The network detail endpoint remains available as the fallback path.
-   }
- 
--  function formatWindow(order) {
--    var start = new Date(order.window_start);
--    var end = new Date(order.window_end);
--    var options = { hour: "2-digit", minute: "2-digit", hour12: false };
--    return start.toLocaleTimeString("zh-CN", options) + "–" + end.toLocaleTimeString("zh-CN", options);
 +  const transitionLabels = {
 +    scheduled: [["working", "开始作业"], ["blocked", "标记阻断"]],
 +    working: [["completed", "标记完成"], ["blocked", "标记阻断"]],
@@ -643,8 +627,13 @@ index 75a1053..eca253c 100644
 +    toastTimer = window.setTimeout(function () {
 +      toast.hidden = true;
 +    }, 4500);
-+  }
-+
+   }
+ 
+-  function formatWindow(order) {
+-    var start = new Date(order.window_start);
+-    var end = new Date(order.window_end);
+-    var options = { hour: "2-digit", minute: "2-digit", hour12: false };
+-    return start.toLocaleTimeString("zh-CN", options) + "–" + end.toLocaleTimeString("zh-CN", options);
 +  function hideError() {
 +    if (errorBox) {
 +      errorBox.hidden = true;
@@ -675,7 +664,12 @@ index 75a1053..eca253c 100644
 -  function populate(order) {
 -    title.textContent = "任务详情";
 +  function formatWindow(order) {
-+    const options = { hour: "2-digit", minute: "2-digit", hour12: false };
++    const options = {
++      hour: "2-digit",
++      minute: "2-digit",
++      hour12: false,
++      timeZone: "Asia/Shanghai",
++    };
 +    const start = new Date(order.window_start).toLocaleTimeString("zh-CN", options);
 +    const end = new Date(order.window_end).toLocaleTimeString("zh-CN", options);
 +    return start + "–" + end;
@@ -714,7 +708,7 @@ index 75a1053..eca253c 100644
      setField("reference", order.reference);
      setField("vessel_name", order.vessel_name);
      setField("berth", order.berth_code + " · " + order.berth_name);
-@@ -36,55 +118,265 @@
+@@ -36,55 +112,253 @@
      setField("status", order.status_label);
      setField("priority", order.priority_label);
      setField("operator", order.operator_name || "未分配");
@@ -757,7 +751,6 @@ index 75a1053..eca253c 100644
 -  function openOrder(orderId) {
 +  async function loadOrder(orderId, options) {
 +    const focusTitle = !options || options.focusTitle !== false;
-+    const forceNetwork = Boolean(options && options.forceNetwork);
 +    const requestId = ++requestNumber;
 +    hideError();
 +    if (loading) {
@@ -768,12 +761,6 @@ index 75a1053..eca253c 100644
 +    }
 +    if (actions) {
 +      actions.hidden = true;
-+    }
-+    if (!forceNetwork && orderIndex.has(String(orderId))) {
-+      if (requestId === requestNumber && dialog && dialog.open) {
-+        populateOrder(orderIndex.get(String(orderId)), focusTitle);
-+      }
-+      return;
 +    }
 +    try {
 +      const response = await fetch("/api/orders/" + orderId + "/", {
@@ -786,7 +773,6 @@ index 75a1053..eca253c 100644
 +      if (requestId !== requestNumber || !dialog || !dialog.open) {
 +        return;
 +      }
-+      orderIndex.set(String(order.id), order);
 +      populateOrder(order, focusTitle);
 +    } catch (error) {
 +      if (requestId !== requestNumber) {
@@ -837,10 +823,7 @@ index 75a1053..eca253c 100644
 -        loading.hidden = true;
 -        errorBox.textContent = "读取任务失败，请稍后重试。";
 -        errorBox.hidden = false;
-+    loadOrder(trigger.getAttribute("data-open-order"), {
-+      focusTitle: true,
-+      forceNetwork: false,
-+    });
++    loadOrder(trigger.getAttribute("data-open-order"), { focusTitle: true });
 +  }
 +
 +  function setActionsDisabled(disabled) {
@@ -868,12 +851,11 @@ index 75a1053..eca253c 100644
 +          "X-CSRFToken": csrfToken,
 +        },
 +        body: JSON.stringify({ to: target, version: order.version }),
-+      });
+       });
 +      const data = await response.json().catch(function () {
 +        return {};
-       });
++      });
 +      if (response.ok && data.order) {
-+        orderIndex.set(String(data.order.id), data.order);
 +        populateOrder(data.order, true);
 +        syncOrderNodes(data.order);
 +        showToast(data.message || "状态已更新为「" + data.order.status_label + "」");
@@ -920,7 +902,7 @@ index 75a1053..eca253c 100644
 +        ? currentOrder.id
 +        : lastTrigger && lastTrigger.getAttribute("data-open-order");
 +      if (orderId) {
-+        loadOrder(orderId, { focusTitle: true, forceNetwork: true });
++        loadOrder(orderId, { focusTitle: true });
 +      }
 +    });
 +  }
@@ -1005,7 +987,7 @@ index 75a1053..eca253c 100644
 +  }
  })();
 diff --git a/dispatch/templates/dispatch/list.html b/dispatch/templates/dispatch/list.html
-index 67c5409..c3e2538 100644
+index 67c5409..77348b2 100644
 --- a/dispatch/templates/dispatch/list.html
 +++ b/dispatch/templates/dispatch/list.html
 @@ -37,19 +37,24 @@
@@ -1060,7 +1042,7 @@ index 67c5409..c3e2538 100644
                  <button type="button" class="button-view" data-open-order="{{ order.id }}" aria-label="查看任务 {{ order.reference }}">查看</button>
                </td>
              </tr>
-@@ -169,14 +174,25 @@
+@@ -169,14 +174,23 @@
    </main>
  </div>
  
@@ -1069,8 +1051,6 @@ index 67c5409..c3e2538 100644
 +  <a href="/?status=blocked" class="bottom-link{% if active_view == 'blocked' %} is-active{% endif %}"{% if active_view == 'blocked' %} aria-current="page"{% endif %}>阻断</a>
 +  <a href="/?status=completed" class="bottom-link{% if active_view == 'completed' %} is-active{% endif %}"{% if active_view == 'completed' %} aria-current="page"{% endif %}>已完成</a>
 +</nav>
-+
-+{{ orders_payload|json_script:"orders-index" }}
 +
  <dialog id="order-dialog" class="order-dialog" data-order-dialog aria-labelledby="order-dialog-title">
    <div class="dialog-head">
@@ -1089,7 +1069,7 @@ index 67c5409..c3e2538 100644
        <div><dt>任务编号</dt><dd data-field="reference"></dd></div>
        <div><dt>船舶</dt><dd data-field="vessel_name"></dd></div>
 diff --git a/dispatch/views.py b/dispatch/views.py
-index 2fa679b..2cdbb08 100644
+index 2fa679b..c56a6e3 100644
 --- a/dispatch/views.py
 +++ b/dispatch/views.py
 @@ -1,12 +1,14 @@
@@ -1108,7 +1088,7 @@ index 2fa679b..2cdbb08 100644
  from django.views.decorators.csrf import csrf_protect
  from django.views.decorators.http import require_GET, require_POST
  
-@@ -53,8 +55,14 @@ def home(request: HttpRequest) -> HttpResponse:
+@@ -53,6 +55,11 @@ def home(request: HttpRequest) -> HttpResponse:
          )
      status_labels = dict(TransferOrder.Status.choices)
      priority_labels = dict(TransferOrder.Priority.choices)
@@ -1119,11 +1099,8 @@ index 2fa679b..2cdbb08 100644
 +    )
      context = {
          "orders": result["items"],
-+        "orders_payload": [serialize_order(order) for order in result["items"]],
          "page": result["page"],
-         "pages": result["pages"],
-         "total": result["total"],
-@@ -69,27 +77,66 @@ def home(request: HttpRequest) -> HttpResponse:
+@@ -69,27 +76,66 @@ def home(request: HttpRequest) -> HttpResponse:
          "selected_priority_label": priority_labels.get(query.priority, "全部优先级"),
          "filters_active": bool(query.q or query.status or query.priority),
          "base_query": _base_query(request),

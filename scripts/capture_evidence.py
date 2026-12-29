@@ -25,6 +25,8 @@ import psycopg
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from patch_utils import apply_patch_with_assertions
+
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT / "workspace"
 PATCH = ROOT / "solutions" / "reference.patch"
@@ -87,6 +89,7 @@ def open_context(browser, viewport: str, headers: dict[str, str] | None = None):
     context = browser.new_context(
         viewport=VIEWPORTS[viewport],
         locale="zh-CN",
+        timezone_id="Asia/Shanghai",
         extra_http_headers=headers or {},
     )
     page = context.new_page()
@@ -144,9 +147,7 @@ def main() -> int:
     for old in OUT.glob("*.png"):
         old.unlink()
 
-    temp_root = ROOT / ".tmp"
-    temp_root.mkdir(exist_ok=True)
-    temporary = Path(tempfile.mkdtemp(prefix="evidence-reference-", dir=temp_root))
+    temporary = Path(tempfile.mkdtemp(prefix="harborops-evidence-"))
     app_dir = temporary / "app"
     log_path = temporary / "server.log"
     server = None
@@ -156,10 +157,7 @@ def main() -> int:
             app_dir,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
         )
-        subprocess.run(
-            ["git", "apply", "--check", str(PATCH)], cwd=app_dir, check=True
-        )
-        subprocess.run(["git", "apply", str(PATCH)], cwd=app_dir, check=True)
+        apply_patch_with_assertions("reference", PATCH, app_dir)
         env = os.environ.copy()
         env["PYTHONPATH"] = str(app_dir)
         env["DJANGO_SETTINGS_MODULE"] = "harborops.settings"
@@ -481,12 +479,22 @@ def main() -> int:
                 assert errors == [], errors
                 context.close()
 
+                subprocess.run(
+                    [sys.executable, "manage.py", "seed_demo", "--reset"],
+                    cwd=app_dir,
+                    env=env,
+                    check=True,
+                )
                 context, page, errors = open_context(
                     browser, "phone", headers={"Save-Data": "on"}
                 )
                 page.goto(base_url + "/", wait_until="networkidle")
                 assert page.locator("html").get_attribute("data-data-mode") == "lite"
                 assert page.get_by_text("已启用省流模式").is_visible()
+                assert page.locator("[data-summary='scheduled']").inner_text() == "7"
+                assert page.locator("[data-summary='working']").inner_text() == "7"
+                assert page.locator("[data-summary='completed']").inner_text() == "7"
+                assert page.locator("[data-summary='blocked']").inner_text() == "6"
                 image = page.locator("[data-hero-image]")
                 assert image.get_attribute("src").endswith("berth-hero-240.jpg")
                 assert image.get_attribute("srcset") is None
@@ -495,9 +503,57 @@ def main() -> int:
                     page,
                     "13-phone-savedata-390x844.png",
                     "phone",
-                    "手机省流模式：Save-Data 请求返回 240w JPEG 单图，隐藏 WebP/多宽 srcset，并显示“已启用省流模式”。",
+                    "手机省流模式：重置种子后概览为初始 7/7/7/6；Save-Data 请求返回 240w JPEG 单图，隐藏 WebP/多宽 srcset，并显示“已启用省流模式”。",
                     ["E"],
-                    {"save_data": True, "image": "berth-hero-240.jpg", "picture_sources": 0},
+                    {
+                        "save_data": True,
+                        "image": "berth-hero-240.jpg",
+                        "picture_sources": 0,
+                        "summary": {"scheduled": 7, "working": 7, "completed": 7, "blocked": 6},
+                    },
+                    manifest,
+                )
+                assert errors == [], errors
+                context.close()
+
+                context, page, errors = open_context(browser, "phone")
+                page.goto(base_url + "/", wait_until="networkidle")
+                trigger = page.locator("[data-open-order]:visible").first
+                order_id = trigger.get_attribute("data-open-order")
+                assert order_id
+                page.route(
+                    f"**/api/orders/{order_id}/",
+                    lambda route: route.fulfill(
+                        status=500,
+                        content_type="application/json",
+                        body='{"error":"internal_error"}',
+                    ),
+                )
+                trigger.click()
+                page.wait_for_function(
+                    "() => { const d = document.querySelector('[data-order-dialog]'); return d && d.open; }"
+                )
+                page.wait_for_selector("[data-dialog-error]:visible")
+                assert "读取任务失败，请稍后重试。" in page.locator(
+                    "[data-dialog-error]"
+                ).inner_text()
+                assert page.get_by_role("button", name="重新读取").is_visible()
+                assert not page.locator("[data-dialog-loading]").is_visible()
+                assert not page.locator("[data-dialog-fields]").is_visible()
+                capture(
+                    page,
+                    "14-phone-detail-read-failure-390x844.png",
+                    "phone",
+                    "手机详情读取失败：拦截详情请求返回 500 后，弹窗保持打开，显示“读取任务失败，请稍后重试。”与重新读取按钮，加载与字段区域隐藏。",
+                    ["C", "G"],
+                    {
+                        "dialog_open": True,
+                        "read_error_message": True,
+                        "retry_visible": True,
+                        "loading_hidden": True,
+                        "fields_hidden": True,
+                        "http_status_injected": 500,
+                    },
                     manifest,
                 )
                 assert errors == [], errors

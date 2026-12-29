@@ -454,10 +454,10 @@ index e6f7bb5..6262462 100644
 +  }
 +}
 diff --git a/dispatch/static/dispatch/app.js b/dispatch/static/dispatch/app.js
-index 75a1053..fb31c97 100644
+index 75a1053..e1cf77d 100644
 --- a/dispatch/static/dispatch/app.js
 +++ b/dispatch/static/dispatch/app.js
-@@ -1,34 +1,105 @@
+@@ -1,34 +1,110 @@
  (function () {
    "use strict";
  
@@ -541,7 +541,12 @@ index 75a1053..fb31c97 100644
 -  function populate(order) {
 -    title.textContent = "任务详情";
 +  function formatWindow(order) {
-+    const options = { hour: "2-digit", minute: "2-digit", hour12: false };
++    const options = {
++      hour: "2-digit",
++      minute: "2-digit",
++      hour12: false,
++      timeZone: "Asia/Shanghai",
++    };
 +    const start = new Date(order.window_start).toLocaleTimeString("zh-CN", options);
 +    const end = new Date(order.window_end).toLocaleTimeString("zh-CN", options);
 +    return start + "–" + end;
@@ -580,7 +585,7 @@ index 75a1053..fb31c97 100644
      setField("reference", order.reference);
      setField("vessel_name", order.vessel_name);
      setField("berth", order.berth_code + " · " + order.berth_name);
-@@ -36,55 +107,274 @@
+@@ -36,55 +112,274 @@
      setField("status", order.status_label);
      setField("priority", order.priority_label);
      setField("operator", order.operator_name || "未分配");

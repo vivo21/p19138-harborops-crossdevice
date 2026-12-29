@@ -62,7 +62,6 @@ def home(request: HttpRequest) -> HttpResponse:
     )
     context = {
         "orders": result["items"],
-        "orders_payload": [serialize_order(order) for order in result["items"]],
         "page": result["page"],
         "pages": result["pages"],
         "total": result["total"],

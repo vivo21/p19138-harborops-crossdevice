@@ -61,10 +61,12 @@ def open_page(browser):
         headers: dict[str, str] | None = None,
         java_script_enabled: bool = True,
         reduced_motion: str | None = None,
+        timezone_id: str = "Asia/Shanghai",
     ):
         context_options: dict[str, Any] = {
             "viewport": VIEWPORTS[viewport],
             "locale": "zh-CN",
+            "timezone_id": timezone_id,
             "java_script_enabled": java_script_enabled,
             "extra_http_headers": headers or {},
         }

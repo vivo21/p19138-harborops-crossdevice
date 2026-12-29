@@ -3,4 +3,4 @@ command=workspace visible pytest -q --create-db
 returncode=0
 
 ..........                                                               [100%]
-10 passed in 2.75s
+10 passed in 2.52s

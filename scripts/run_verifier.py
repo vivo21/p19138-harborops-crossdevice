@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from patch_utils import apply_patch_with_assertions
+
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT / "workspace"
 VERIFIER = ROOT / "verifier"
@@ -98,10 +100,8 @@ def main() -> int:
         flush=True,
     )
 
-    temp_root = ROOT / ".tmp"
-    temp_root.mkdir(exist_ok=True)
     temporary = Path(
-        tempfile.mkdtemp(prefix=f"verify-{args.candidate}-", dir=temp_root)
+        tempfile.mkdtemp(prefix=f"harborops-verify-{args.candidate}-")
     )
     app_dir = temporary / "app"
     try:
@@ -113,12 +113,7 @@ def main() -> int:
             ),
         )
         if patch:
-            subprocess.run(
-                ["git", "apply", "--check", str(patch)],
-                cwd=app_dir,
-                check=True,
-            )
-            subprocess.run(["git", "apply", str(patch)], cwd=app_dir, check=True)
+            apply_patch_with_assertions(args.candidate, patch, app_dir)
             print(f"applied-patch={patch.name}", flush=True)
         print(f"candidate={args.candidate} workspace={app_dir}", flush=True)
 

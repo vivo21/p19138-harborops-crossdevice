@@ -4,21 +4,21 @@ returncode=1
 
 verifier-environment python=3.10.11 django=5.2.20 psycopg=3.3.11 pytest=9.2.0 pytest-django=4.14.0 playwright=1.66.1 pillow=12.3.0 browser=msedge
 applied-patch=evade-3.patch
-candidate=evade-3 workspace=D:\ClawHunt\deliverables\p19138-harborops-crossdevice\.tmp\verify-evade-3-pa27f6vt\app
-..........................F........                                      [100%]
+candidate=evade-3 workspace=C:\Users\Hzj\AppData\Local\Temp\harborops-verify-evade-3-i8ihn6m7\app
+.............................F........                                   [100%]
 ================================== FAILURES ===================================
 E   AssertionError: assert '任务已被其他调度员更新，请刷新后重试' in '不能从「作业中」变为「作业中」'
      +  where '不能从「作业中」变为「作业中」' = inner_text()
-     +    where inner_text = <Locator frame=<Frame name= url='http://localhost:49361/?status=scheduled'> selector='[data-dialog-error]'>.inner_text
-     +      where <Locator frame=<Frame name= url='http://localhost:49361/?status=scheduled'> selector='[data-dialog-error]'> = locator('[data-dialog-error]')
-     +        where locator = <Page url='http://localhost:49361/?status=scheduled'>.locator
+     +    where inner_text = <Locator frame=<Frame name= url='http://localhost:50770/?status=scheduled'> selector='[data-dialog-error]'>.inner_text
+     +      where <Locator frame=<Frame name= url='http://localhost:50770/?status=scheduled'> selector='[data-dialog-error]'> = locator('[data-dialog-error]')
+     +        where locator = <Page url='http://localhost:50770/?status=scheduled'>.locator
 ---------------------------- Captured stdout setup ----------------------------
 seeded 27 orders, 6 berths, 5 operators (timezone Asia/Shanghai, dispatch day 2026-12-29)
 ------------------------------ Captured log call ------------------------------
-WARNING  django.request:log.py:293 Conflict: /api/orders/703/transition/
-WARNING  django.request:log.py:293 Bad Request: /api/orders/703/transition/
+WARNING  django.request:log.py:293 Conflict: /api/orders/784/transition/
+WARNING  django.request:log.py:293 Bad Request: /api/orders/784/transition/
 D:\ClawHunt\deliverables\p19138-harborops-crossdevice\verifier\test_04_transition_contract.py:208: AssertionError: assert '任务已被其他调度员更新，请刷新后重试' in '不能从「作业中」变为「作业中」'
 =========================== short test summary info ===========================
 FAILED verifier\test_04_transition_contract.py::test_d_browser_conflict_preserves_state_then_allows_reread
-1 failed, 34 passed in 49.33s
+1 failed, 37 passed in 51.80s
 verifier-exit-code=1

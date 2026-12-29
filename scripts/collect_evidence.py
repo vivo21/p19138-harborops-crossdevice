@@ -9,6 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from patch_utils import apply_patch_with_assertions
+
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT / "workspace"
 SOLUTIONS = ROOT / "solutions"
@@ -39,7 +41,7 @@ def run_visible(candidate: str) -> None:
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
         )
         if patch:
-            subprocess.run(["git", "apply", str(patch)], cwd=app, check=True)
+            apply_patch_with_assertions(candidate, patch, app)
         env = os.environ.copy()
         env["PYTHONPATH"] = str(app)
         env["DJANGO_SETTINGS_MODULE"] = "harborops.settings"

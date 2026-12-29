@@ -26,18 +26,18 @@ edge_version=159.0.4402.78
 
 ## 2. 原始运行结果
 
-统一入口会把 `workspace/` 复制到临时目录、应用对应 `git apply` 补丁、创建测试库、启动真实
-Django live server，再运行 `verifier/` 的 35 条测试。原始输出（含命令、退出码与 pytest 输出）
+统一入口会把 `workspace/` 复制到系统临时目录（Git 工作树之外）、应用并校验候选补丁、
+创建测试库、启动真实 Django live server，再运行 `verifier/` 的 38 条测试。原始输出（含命令、退出码与 pytest 输出）
 保存在 `evidence/runs/`：
 
 | 候选 | 独立验收 | 退出码 | 原始文件 |
 |---|---|---|---|
-| baseline | 19 failed / 16 passed | 1 | `evidence/runs/verifier-baseline.txt` |
-| reference | 35 passed | 0 | `evidence/runs/verifier-reference.txt` |
-| alternative | 35 passed | 0 | `evidence/runs/verifier-alternative.txt` |
-| evade-1 | 16 failed / 19 passed | 1 | `evidence/runs/verifier-evade-1.txt` |
-| evade-2 | 4 failed / 31 passed | 1 | `evidence/runs/verifier-evade-2.txt` |
-| evade-3 | 1 failed / 34 passed | 1 | `evidence/runs/verifier-evade-3.txt` |
+| baseline | 22 failed / 16 passed | 1 | `evidence/runs/verifier-baseline.txt` |
+| reference | 38 passed | 0 | `evidence/runs/verifier-reference.txt` |
+| alternative | 38 passed | 0 | `evidence/runs/verifier-alternative.txt` |
+| evade-1 | 19 failed / 19 passed | 1 | `evidence/runs/verifier-evade-1.txt` |
+| evade-2 | 4 failed / 34 passed | 1 | `evidence/runs/verifier-evade-2.txt` |
+| evade-3 | 1 failed / 37 passed | 1 | `evidence/runs/verifier-evade-3.txt` |
 
 题包自带的 10 条可见测试在基线、参考解、替代解三份代码上均通过，原始输出：
 
@@ -46,6 +46,21 @@ evidence/runs/visible-baseline.txt
 evidence/runs/visible-reference.txt
 evidence/runs/visible-alternative.txt
 ```
+
+## 2.1 第 1 轮审查缺陷修复对应的证据
+
+- 补丁应用：`scripts/patch_utils.py` 强制临时副本位于 Git 工作树之外，并在 `git apply` 后逐文件
+  检查候选专属标记；`run_verifier.py`、`capture_evidence.py`、`collect_evidence.py`、
+  `run_visible_tests.py` 共用该入口。`verifier-reference.txt` 中记录的系统路径为
+  `C:\Users\Hzj\AppData\Local\Temp\harborops-verify-...`，不是仓库内 `.tmp`；失败时非零退出。
+- 时区：reference 与 alternative 的 `formatWindow` 显式使用 `timeZone: "Asia/Shanghai"`；
+  `test_03_dialog_focus.py::test_c_dialog_window_uses_asia_shanghai_in_utc_browser` 在 UTC 浏览器中
+  校验列表与弹窗均为 06:00–08:00。
+- 边界：`test_03_dialog_focus.py` 新增详情请求 500 注入（错误可见、loading 隐藏、重新读取按钮存在）
+  与未分配负责人/多行备注检查；`seed_demo.py` 的 BP-261229-06 备注为 4 行 95 字符、负责人为空。
+  截图 `14-phone-detail-read-failure-390x844.png` 及 manifest 断言覆盖读取失败状态。
+- 目录自述：`AC_MATRIX.md` 已把跨端实现位置改为 `solutions/overlays/...` 与 `solutions/*.patch`，
+  并注明 `workspace/` 是桌面基线。
 
 ## 3. 反向验证
 
@@ -59,7 +74,7 @@ evidence/runs/visible-alternative.txt
   触控尺寸等检查失败；后端与 API 检查仍通过。
 - `evade-2`（图片省流伪造）：响应式布局、交互、ETag 均通过，但 WebP/多宽 srcset、Save-Data
   省流页、240w JPEG 与 `Vary: Save-Data` 4 条失败。
-- `evade-3`（409 盲目重试）：35 条里仅 1 条失败；冲突时不再保留旧状态与“重新读取”，
+- `evade-3`（409 盲目重试）：38 条里仅 1 条失败；冲突时不再保留旧状态与“重新读取”，
   验证了冲突测试能独立抓住乐观锁语义破坏。
 
 标题中的“不完整实现与规避测试不通过”因此有可复现实验支撑，而不是自述。
@@ -73,11 +88,11 @@ evidence/runs/visible-alternative.txt
 - 冲突交互测试先由测试直接用 SQL 模拟另一调度员更新，再从真实浏览器提交旧版本；未使用
   `evade-3` 之类的客户端自动重试。
 - 截图由 `scripts/capture_evidence.py` 一条命令重出；每张在 manifest 里绑定真实 DOM
-  断言、视口尺寸与 sha256，生成后校验 15 个 sha256 互不相同。
+  断言、视口尺寸与 sha256，生成后校验 16 个 sha256 互不相同。
 
 ## 5. 截图
 
-15 张真实 viewport 截图为：
+16 张真实 viewport 截图为：
 
 ```text
 01-desktop-main-1440x900.png
@@ -95,6 +110,7 @@ evidence/runs/visible-alternative.txt
 11-phone-conflict-reread-390x844.png
 12-phone-empty-390x844.png
 13-phone-savedata-390x844.png
+14-phone-detail-read-failure-390x844.png
 ```
 
 manifest 在 `evidence/screenshots/manifest.json`。截图覆盖主视图三断点、筛选展开、任务列表、
@@ -108,8 +124,8 @@ manifest 在 `evidence/screenshots/manifest.json`。截图覆盖主视图三断�
 `scripts/collect_evidence.py` 会重跑六候选和可见测试，生成 `evidence/runs/`；它只写本仓库的
 证据目录与临时目录，不修改其他任务目录。
 
-## 7. 尚未处理的事项
+## 7. 当前状态
 
-本轮只到“可交付、待独立审查”：没有推送到交付仓库 `main`，没有向 ClawHunt 提交 solution，
-`review.json` / `review.md` 留给独立审查 Agent 生成。冻结后如审查要求修复，应重新跑 P4–P6
-并更新截图、原始输出、manifest 与交付正文中的完整 commit SHA。
+本轮已修复第 1 轮独立审查提出的 5 项缺陷并全量重跑六候选、可见测试、截图与证据；没有推送到
+交付仓库 `main`，没有向 ClawHunt 提交 solution，`finalization.json` 未生成。独立复核记录将
+在复核完成后追加；当前等待独立复核与工作台第 2 轮独立审查/放行。

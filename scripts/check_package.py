@@ -52,6 +52,8 @@ REQUIRED = [
     "scripts/run_verifier.py",
     "scripts/capture_evidence.py",
     "scripts/collect_evidence.py",
+    "scripts/run_visible_tests.py",
+    "scripts/patch_utils.py",
     "scripts/record_environment.py",
     "scripts/make_manifest.py",
     "scripts/check_manifest.py",

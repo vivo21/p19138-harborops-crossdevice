@@ -86,6 +86,79 @@ def test_c_desktop_dialog_is_right_sheet(seeded_live, open_page):
     assert metrics["left"] > metrics["viewportWidth"] * 0.5
 
 
+def test_c_dialog_window_uses_asia_shanghai_in_utc_browser(seeded_live, open_page):
+    opened = open_page(
+        seeded_live,
+        "phone",
+        timezone_id="UTC",
+    )
+    page = opened["page"]
+    no_browser_errors(opened)
+    trigger, order_id, reference = first_trigger(page)
+    list_text = page.locator(
+        f"[data-order-id='{order_id}']:visible"
+    ).inner_text()
+    assert "06:00–08:00" in list_text
+    trigger.click()
+    wait_for_dialog(page)
+    wait_for_dialog_title(page, reference)
+    page.wait_for_selector("[data-dialog-fields]:visible")
+    assert dialog_field(page, "window") == "06:00–08:00"
+
+
+def test_c_dialog_read_failure_shows_error_without_stuck_loading(
+    seeded_live, open_page
+):
+    opened = open_page(seeded_live, "phone")
+    page = opened["page"]
+    no_browser_errors(opened)
+    trigger, order_id, _reference = first_trigger(page)
+    page.route(
+        f"**/api/orders/{order_id}/",
+        lambda route: route.fulfill(
+            status=500,
+            content_type="application/json",
+            body='{"error":"internal_error"}',
+        ),
+    )
+    trigger.click()
+    wait_for_dialog(page)
+    page.wait_for_selector("[data-dialog-error]:visible")
+    assert "读取任务失败，请稍后重试。" in page.locator(
+        "[data-dialog-error]"
+    ).inner_text()
+    assert page.get_by_role("button", name="重新读取").is_visible()
+    assert not page.locator("[data-dialog-loading]").is_visible()
+    assert not page.locator("[data-dialog-fields]").is_visible()
+    assert page.locator("[data-order-dialog]").evaluate(
+        "(dialog) => dialog.open === true"
+    )
+    assert opened["page_errors"] == []
+
+
+def test_c_unassigned_operator_and_multiline_notes(seeded_live, open_page):
+    opened = open_page(seeded_live, "phone", "/?q=BP-261229-06")
+    page = opened["page"]
+    no_browser_errors(opened)
+    trigger, order_id, reference = first_trigger(page)
+    assert reference == "BP-261229-06"
+    card_text = page.locator(
+        f"[data-order-id='{order_id}']:visible"
+    ).inner_text()
+    assert "未分配" in card_text
+    trigger.click()
+    wait_for_dialog(page)
+    wait_for_dialog_title(page, reference)
+    page.wait_for_selector("[data-dialog-fields]:visible")
+    assert dialog_field(page, "operator") == "未分配"
+    notes = dialog_field(page, "notes")
+    lines = notes.splitlines()
+    assert len(lines) >= 4, notes
+    assert "负责人待分配" in notes
+    assert "若潮位超过警戒线" in notes
+    assert len(notes) >= 80, len(notes)
+
+
 def test_c_keyboard_focus_trap_escape_and_focus_return(seeded_live, open_page):
     opened = open_page(seeded_live, "phone")
     page = opened["page"]
